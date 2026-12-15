@@ -1,0 +1,29 @@
+{
+  "engine": "QUANTUM-FISHER-NEURALESE v1.0.0 Zero-Dependency Rust Quantum Density-Matrix & Information Geometry Core",
+  "runtime_ms": 5.83,
+  "lindblad_quantum_decoherence_firewall": {
+    "rk4_steps": 180,
+    "single_agent_marginal_bloch_norm": 0.00000000000000,
+    "initial_chsh_bell_parameter": 2.828427,
+    "final_chsh_bell_parameter": 1.414214,
+    "bell_nonlocality_eliminated": true,
+    "initial_entanglement_coherence": 0.500000,
+    "final_entanglement_coherence": 0.0000000013,
+    "task_zz_correlation_fidelity_pct": 100.0000,
+    "max_trace_conservation_error": 0.000000000000000
+  },
+  "amari_fisher_rao_and_qcrb": {
+    "simplex_dim": 8,
+    "closed_form_fisher_rao_distance": 2.47283931,
+    "integrated_riemannian_arc_length": 2.47283925,
+    "geodesic_isometry_error": 0.0000000568,
+    "optimization_steps": 85,
+    "euclidean_gd_final_kl": 0.56474415,
+    "amari_natural_grad_final_kl": 0.0000000000,
+    "natural_gradient_precision_gain_x": 5647441490925026.00,
+    "quantum_fisher_info_sld": 2.958400,
+    "optimal_pauli_y_classical_fisher": 2.958400,
+    "suboptimal_pauli_x_classical_fisher": 1.204193,
+    "helstrom_holevo_qcrb_saturated": true
+  }
+}

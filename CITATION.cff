@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Quantum-Fisher-Neuralese in your research, please cite this work."
+title: "Quantum-Fisher-Neuralese: Open Quantum System Lindblad Decoherence Firewalls, Bell-CHSH Multipartite Entanglement Witnesses, and Amari Fisher-Rao Information Geometry for Post-Language AI"
+version: 1.0.0
+date-released: 2026-12-15
+license: MIT
+url: "https://github.com/song-nguyet/quantum-fisher-neuralese"
+repository-code: "https://github.com/song-nguyet/quantum-fisher-neuralese"
+authors:
+  - alias: "song-nguyet"
+    name: "Song Nguyet Research Collective"
+keywords:
+  - quantum-information
+  - lindblad-master-equation
+  - fisher-rao-metric
+  - information-geometry
+  - bell-inequality
+  - neuralese

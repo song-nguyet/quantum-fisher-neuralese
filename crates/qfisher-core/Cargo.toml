@@ -1,0 +1,8 @@
+[package]
+name = "qfisher-core"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency Quantum Density-Matrix Lindblad Dynamics, Bell-CHSH Entanglement Witness & Amari Fisher-Rao Information Geometry for Post-Language AI"
+
+[dependencies]
