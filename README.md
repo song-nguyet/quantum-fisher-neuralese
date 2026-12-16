@@ -19,6 +19,7 @@
 
 > **Part VII of the Post-Language Scientific AI Heptalogy (`@song-nguyet`):**
 > Unites **Open Quantum System GKSL Lindblad Master Equations**, **Bell–CHSH Multipartite Entanglement Witnesses**, **Amari–Čencov Fisher–Rao Information Geometry**, and **Helstrom–Holevo Quantum Cramér–Rao Bounds (QCRB)** in zero-external-dependency Rust + LLVM `wasm32` SIMD128.
+> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is a **formal-model studio** (layer VII) on synthetic systems — not empirical physics or neuralese evidence.
 
 ## Core Mathematical Mechanisms
 

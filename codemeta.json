@@ -1,0 +1,36 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "quantum-fisher-neuralese",
+  "version": "1.0.0",
+  "description": "GKSL Lindblad decoherence firewalls, Bell-CHSH entanglement witnesses and Amari-Cencov Fisher-Rao information geometry in dependency-free Rust and WebAssembly. Formal-model studio for layer VII on synthetic quantum-information systems; it is not empirical physics or neuralese evidence.",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "codeRepository": "https://github.com/song-nguyet/quantum-fisher-neuralese",
+  "programmingLanguage": [
+    "Rust",
+    "WebAssembly"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Song Nguyệt",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Independent Post-Language AI Research"
+      }
+    }
+  ],
+  "keywords": [
+    "quantum-information",
+    "lindblad-master-equation",
+    "fisher-rao-metric",
+    "information-geometry",
+    "bell-inequality",
+    "neuralese"
+  ],
+  "datePublished": "2026-12-15",
+  "relatedLink": [
+    "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md",
+    "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md"
+  ]
+}

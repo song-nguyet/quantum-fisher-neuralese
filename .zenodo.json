@@ -1,0 +1,35 @@
+{
+  "title": "Quantum-Fisher-Neuralese: Open Quantum System Lindblad Decoherence Firewalls, Bell-CHSH Multipartite Entanglement Witnesses, and Amari Fisher-Rao Information Geometry for Post-Language AI",
+  "description": "<p>GKSL Lindblad decoherence firewalls, Bell-CHSH entanglement witnesses and Amari-Cencov Fisher-Rao information geometry in dependency-free Rust and WebAssembly. Formal-model studio for layer VII on synthetic quantum-information systems; it is not empirical physics or neuralese evidence.</p>",
+  "upload_type": "software",
+  "publication_date": "2026-12-15",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Song Nguyệt",
+      "affiliation": "Independent Post-Language AI Research"
+    }
+  ],
+  "keywords": [
+    "quantum-information",
+    "lindblad-master-equation",
+    "fisher-rao-metric",
+    "information-geometry",
+    "bell-inequality",
+    "neuralese"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isDocumentedBy",
+      "identifier": "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md",
+      "scheme": "url"
+    },
+    {
+      "relation": "isSupplementedBy",
+      "identifier": "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/ROADMAP.md",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Part of the Neuralese Baseline 2026 (v5.0.0). Claim status: Formal-model studio, layer VII. Synthetic systems; not empirical physics or neuralese evidence. External independent reproductions: 0 as of 2026-12-16."
+}
