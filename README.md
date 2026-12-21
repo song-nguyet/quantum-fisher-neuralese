@@ -1,5 +1,7 @@
 # QUANTUM-FISHER-NEURALESE — Lindblad Decoherence Firewalls, Bell–CHSH Witnesses & Fisher–Rao Geometry
 
+> **Zenodo DOI:** [`10.5281/zenodo.25467777`](https://doi.org/10.5281/zenodo.25467777) (record version `1.0.0`; archived from the archive-only patch release `v1.0.1`).
+
 <p align="center">
   <a href="https://github.com/song-nguyet/quantum-fisher-neuralese/actions"><img src="https://img.shields.io/github/actions/workflow/status/song-nguyet/quantum-fisher-neuralese/ci.yml?branch=main&label=Quantum%20%26%20Fisher--Rao%20Rust%20CI" alt="CI Status" /></a>
   <a href="https://song-nguyet.github.io/quantum-fisher-neuralese/"><img src="https://img.shields.io/badge/Live%20Quantum%20Studio-LLVM%20WASM%20SIMD128-38bdf8" alt="Live Studio" /></a>
