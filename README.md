@@ -16,10 +16,10 @@
 <p align="center">
   <a href="https://song-nguyet.github.io/quantum-fisher-neuralese/"><b>🚀 Launch Live WASM SIMD128 Quantum Lindblad &amp; Fisher–Rao Studio</b></a> •
   <a href="https://github.com/song-nguyet/quantum-fisher-neuralese/releases/download/v1.0.0/Quantum_Fisher_Neuralese_Paper_v1.0.pdf"><b>📄 Download Compiled Paper PDF</b></a> •
-  <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet 3D Heptalogy Observatory</b></a>
+  <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet Unified 3D Observatory</b></a>
 </p>
 
-> **Part VII of the Post-Language Scientific AI Heptalogy (`@song-nguyet`):**
+> **Part VII of the Post-Language Scientific AI ecosystem (originally released as the Heptalogy; current ecosystem: 13 repositories — see the hub):**
 > Unites **Open Quantum System GKSL Lindblad Master Equations**, **Bell–CHSH Multipartite Entanglement Witnesses**, **Amari–Čencov Fisher–Rao Information Geometry**, and **Helstrom–Holevo Quantum Cramér–Rao Bounds (QCRB)** in zero-external-dependency Rust + LLVM `wasm32` SIMD128.
 > **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is a **formal-model studio** (layer VII) on synthetic systems — not empirical physics or neuralese evidence.
 
