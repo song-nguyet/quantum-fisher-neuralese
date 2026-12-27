@@ -1,5 +1,8 @@
 # QUANTUM-FISHER-NEURALESE — Lindblad Decoherence Firewalls, Bell–CHSH Witnesses & Fisher–Rao Geometry
 
+> 📖 **[Quantum-Fisher-Neuralese Explained — full scientific explainer (EN/VI) / Giải thích khoa học đầy đủ song ngữ Anh–Việt](https://song-nguyet.github.io/quantum-fisher-neuralese-explained.html)** ([mirror in this repo's Pages](https://song-nguyet.github.io/quantum-fisher-neuralese/explained.html))
+
+
 > **Zenodo DOI:** [`10.5281/zenodo.25467777`](https://doi.org/10.5281/zenodo.25467777) (record version `1.0.0`; archived from the archive-only patch release `v1.0.1`).
 
 <p align="center">
