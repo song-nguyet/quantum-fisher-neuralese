@@ -1,6 +1,7 @@
 {
   "engine": "QUANTUM-FISHER-NEURALESE v1.0.0 Zero-Dependency Rust Quantum Density-Matrix & Information Geometry Core",
-  "runtime_ms": 5.83,
+  "runtime_ms": 15.73,
+  "claim_scope": "synthetic_bell_rk4_fixed_chsh_and_analytical_qubit_fisher",
   "lindblad_quantum_decoherence_firewall": {
     "rk4_steps": 180,
     "single_agent_marginal_bloch_norm": 0.00000000000000,
@@ -19,7 +20,8 @@
     "geodesic_isometry_error": 0.0000000568,
     "optimization_steps": 85,
     "euclidean_gd_final_kl": 0.56474415,
-    "amari_natural_grad_final_kl": 0.0000000000,
+    "amari_natural_grad_final_kl": 1.0000000000e-16,
+    "natural_gradient_kl_denominator_floor": 1e-16,
     "natural_gradient_precision_gain_x": 5647441490925026.00,
     "quantum_fisher_info_sld": 2.958400,
     "optimal_pauli_y_classical_fisher": 2.958400,

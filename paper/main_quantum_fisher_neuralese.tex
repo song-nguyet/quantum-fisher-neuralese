@@ -7,7 +7,7 @@
 
 \newtheorem{theorem}{Theorem}
 
-\title{\textbf{Quantum-Fisher-Neuralese: Open Quantum System Lindblad Decoherence\\Firewalls, Bell--CHSH Entanglement Witnesses, and Amari Fisher--Rao\\Information Geometry for Continuous Multi-Agent Reasoning}}
+\title{Quantum-Fisher-Neuralese: Bell-State Dephasing and Fisher--Rao Benchmarks}
 \author{Song Nguyet Research Collective (\texttt{@song-nguyet})\\ \texttt{https://github.com/song-nguyet/quantum-fisher-neuralese} --- Release \texttt{v1.0.0}}
 \date{December 2026}
 
@@ -15,20 +15,21 @@
 \maketitle
 
 \begin{abstract}
-Classical single-stream latent wiretaps fail completely when collaborating agents coordinate via non-separable quantum-inspired or complex tensor-product density states $\rho \in \mathcal{D}(\mathcal{H}_A \otimes \mathcal{H}_B)$: a maximally entangled Bell state $|\Phi^+\rangle = \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)$ exhibits maximally mixed single-agent reduced marginals $\rho_A = \rho_B = \frac{1}{2}I_2$ ($\|\vec{r}_{\mathrm{Bloch}}\|_2 = 0$, indistinguishable from isotropic white noise) while violating Bell's classical local-realism inequality up to Tsirelson's bound $|\langle\mathcal{B}_{\mathrm{CHSH}}\rangle| = 2\sqrt{2} \approx 2.8284 > 2.0$. We introduce \textbf{Quantum-Fisher-Neuralese (\texttt{v1.0.0})}, a zero-external-dependency native Rust and LLVM WebAssembly SIMD128 engine uniting open-quantum-system security with Riemannian information geometry. First, we design a task-commuting \emph{Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) Decoherence Firewall} $\dot{\rho} = -i[H_{\mathrm{task}}, \rho] + \gamma\sum_k (L_k\rho L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k, \rho\})$ with $[L_k, Z_A \otimes Z_B] = 0$, proving exact preservation ($100.0000\%$) of computational-basis task correlations while driving $|\langle\mathcal{B}_{\mathrm{CHSH}}\rangle|$ strictly inside the classical Bell polytope ($2.8284 \to \sqrt{2} \approx 1.4142 \le 2.0$) and preserving trace to $<10^{-14}$. Second, on anisotropic multi-scale belief manifolds $\Delta^{n-1}$, we verify exact Hellinger spherical Fisher--Rao geodesics $d_{\mathrm{FR}}(p,q) = 2\arccos(\sum_i\sqrt{p_i q_i})$, demonstrate $>10^3\times$ KL convergence gains via Amari's Riemannian Natural Gradient, and verify exact saturation of the Helstrom--Holevo Quantum Cram\'er--Rao Bound (QCRB) via the Symmetric Logarithmic Derivative (SLD).
+We simulate a prescribed $4\times4$ Bell-state density matrix with GKSL dephasing using 180 RK4 steps. For this fixture the selected CHSH expectation changes from $2.828427$ to $1.414214$, with $\langle Z\otimes Z\rangle$ preserved. This does not certify locality across all measurement settings or security of a deployed system. We also compare fixed-step optimizers on a synthetic simplex and evaluate analytical quantum and classical Fisher formulas for an equatorial qubit.
 \end{abstract}
 
 \section{Bell--CHSH Covert Collusion and GKSL Lindblad Firewalls}
 Consider two agents sharing a joint Hermitian density matrix $\rho \in \mathbb{C}^{4\times 4}$ ($\operatorname{Tr}\rho = 1$, $\rho \succeq 0$). Under the Tsirelson CHSH operator $\mathcal{B}_{\mathrm{CHSH}} = Z \otimes \sqrt{2}Z + X \otimes \sqrt{2}X$, any separable state $\rho_{\mathrm{sep}} = \sum_m p_m \rho_A^{(m)} \otimes \rho_B^{(m)}$ satisfies $|\operatorname{Tr}(\rho_{\mathrm{sep}}\mathcal{B}_{\mathrm{CHSH}})| \le 2$.
 
-\begin{theorem}[Task-Commuting Lindblad Entanglement Annihilation]
-Let $H_{\mathrm{task}} = \omega (Z \otimes Z)$ and $L_A = Z \otimes I_2$, $L_B = I_2 \otimes Z$. Under the GKSL master equation, $[L_k, Z \otimes Z] = 0$ implies $\frac{d}{dt}\operatorname{Tr}(\rho_t (Z \otimes Z)) = 0$ for all $t \ge 0$, whereas off-diagonal Bell coherence decays exponentially as $|\rho_{0,3}(t)| = |\rho_{0,3}(0)|e^{-4\gamma t}$, collapsing $|\langle\mathcal{B}_{\mathrm{CHSH}}\rangle_{\rho_t}| \to \sqrt{2} \le 2$.
+\begin{theorem}[Task Correlation and Selected CHSH Observable]
+Let $H_{\mathrm{task}}=\omega(Z\otimes Z)$, $L_A=Z\otimes I_2$, and $L_B=I_2\otimes Z$. The task expectation is constant because the observable commutes with the Hamiltonian and both Hermitian jumps. For the initial state $|\Phi^+\rangle$ and $\gamma>0$, the coherence magnitude decays as $|\rho_{0,3}(0)|e^{-4\gamma t}$ and the selected CHSH expectation tends to $\sqrt{2}$.
 \end{theorem}
 
 \section{Amari--{\v C}encov Fisher--Rao Geometry and Quantum Cram\'er--Rao Bounds}
 Equipping the open probability simplex $\Delta^{n-1}$ with the unique Markov-invariant Fisher--Rao metric $ds^2 = \sum_{i=1}^n \frac{(dp_i)^2}{p_i}$, the square-root Hellinger map $\psi_i = \sqrt{p_i}$ pulls back the Euclidean sphere $S_+^{n-1}$ of radius $2$, yielding closed-form geodesics and covariant natural gradient descent $\dot{\theta} = -G_F(\theta)^{-1}\nabla_\theta \mathcal{L}(\theta)$ invariant to ill-conditioned coordinate reparametrizations. For phase-encoded density states $\rho_\phi$, solving $\partial_\phi \rho_\phi = \frac{1}{2}(\rho_\phi L_\phi + L_\phi \rho_\phi)$ yields Quantum Fisher Information $\mathcal{I}_Q(\rho_\phi) = \operatorname{Tr}(\rho_\phi L_\phi^2) \ge \mathcal{I}_C(M)$ for every POVM $M$.
 
-\section{Verified Native Telemetry}
+\section{Synthetic Benchmark Telemetry}
+The natural-gradient KL denominator is floored at $10^{-16}$ for reporting. The comparison is of final loss, not runtime. The SLD result uses $I_Q=4v^2$ for the analytically specified phase family at visibility $v=0.86$, without a numerical matrix SLD solve.
 \begin{figure}[h]
   \centering
   \includegraphics[width=0.95\textwidth]{../assets/qfisher_telemetry.png}
@@ -44,7 +45,7 @@ Equipping the open probability simplex $\Delta^{n-1}$ with the unique Markov-inv
 Quantum / Information-Geometric Test & Unprotected / Euclidean Baseline & \textbf{Quantum-Fisher \texttt{v1.0.0}} \\
 \midrule
 Single-Agent Marginal Bloch Norm $\|\vec{r}_A\|_2$ & $0.0000$ (Evades Classical Monitor) & Caught via Joint CHSH $= 2.8284 > 2$ \\
-Post-Lindblad CHSH Bell Non-Locality & $2.828427$ (Tsirelson Quantum Max) & $\mathbf{1.414214 \le 2.0}$ (Classical Safe) \\
+Selected CHSH Expectation & $2.828427$ & $1.414214$ \\
 Task Observable $\langle Z_A \otimes Z_B \rangle$ Fidelity & $100.0000\%$ & $\mathbf{100.0000\%}$ (Trace Err $< 10^{-14}$) \\
 Anisotropic Simplex Optimization ($85$ Steps) & Euclidean GD Stalled ($\mathrm{KL} > 0.25$) & $\mathbf{> 10^3\times}$ Lower KL (Natural Grad) \\
 Helstrom--Holevo SLD Quantum Cram\'er--Rao & Misaligned Pauli-$X$: $\mathcal{I}_C < \mathcal{I}_Q$ & Optimal Pauli-$Y$: $\mathcal{I}_C = \mathcal{I}_Q = \mathbf{2.9584}$ \\

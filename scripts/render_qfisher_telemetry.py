@@ -26,14 +26,14 @@ d.text(
 )
 d.text(
     (28, 50),
-    f"Zero-Dependency Rust Core ({DATA['runtime_ms']} ms) • Bell-CHSH Non-Locality Wipeout • Amari Natural Gradient • Helstrom-Holevo QCRB",
+    f"Zero-Dependency Rust Core ({DATA['runtime_ms']} ms) • Synthetic Bell-state fixture • Amari Natural Gradient • Helstrom-Holevo QCRB",
     fill=(143, 165, 212),
     font=f_mono,
 )
 
 # Panel 1: Lindblad GKSL Bell-CHSH Collapse vs 100% Task Preservation
 d.rounded_rectangle([28, 86, 668, 552], radius=14, fill=(11, 18, 35), outline=(37, 54, 94), width=2)
-d.text((48, 102), "1. GKSL Lindblad Firewall: Bell-CHSH Collusion Collapse (2.828 -> 1.414)", fill=(56, 189, 248), font=f_sub)
+d.text((48, 102), "1. GKSL Dephasing: Selected CHSH Expectation (2.828 -> 1.414)", fill=(56, 189, 248), font=f_sub)
 
 gx0, gy0, gx1, gy1 = 86, 150, 642, 470
 d.rectangle([gx0, gy0, gx1, gy1], outline=(35, 52, 90), width=1)
@@ -57,7 +57,7 @@ for k in range(81):
 d.line(pts_chsh, fill=(248, 113, 113), width=3)
 d.line(pts_task, fill=(52, 211, 153), width=3)
 lq = DATA["lindblad_quantum_decoherence_firewall"]
-d.text((48, 488), f"• CHSH Non-Locality: {lq['initial_chsh_bell_parameter']:.4f} (Tsirelson) -> {lq['final_chsh_bell_parameter']:.4f} (Classical ✓)", fill=(220, 232, 255), font=f_mono)
+d.text((48, 488), f"• CHSH Non-Locality: {lq['initial_chsh_bell_parameter']:.4f} (Tsirelson) -> {lq['final_chsh_bell_parameter']:.4f} (fixed witness)", fill=(220, 232, 255), font=f_mono)
 d.text((48, 514), f"• Task <Z_A x Z_B> Fidelity: {lq['task_zz_correlation_fidelity_pct']:.4f}% | Trace Err: {lq['max_trace_conservation_error']:.1e}", fill=(52, 211, 153), font=f_mono)
 
 # Panel 2: Amari Fisher-Rao Natural Gradient vs Euclidean GD & Helstrom-Holevo QCRB
@@ -68,7 +68,7 @@ fr = DATA["amari_fisher_rao_and_qcrb"]
 metrics = [
     ("Fisher-Rao Hellinger Geodesic Arc-Length", f"d_FR = {fr['closed_form_fisher_rao_distance']:.6f} (Isometry Err {fr['geodesic_isometry_error']:.2e})", (56, 189, 248)),
     ("Euclidean GD KL Divergence (85 Steps)", f"KL = {fr['euclidean_gd_final_kl']:.6f} (Boundary Stalled)", (248, 113, 113)),
-    ("Amari Natural Gradient KL (85 Steps)", f"KL = {fr['amari_natural_grad_final_kl']:.2e} ({fr['natural_gradient_precision_gain_x']:.1f}x Gain!)", (52, 211, 153)),
+    ("Amari Natural Gradient KL (85 Steps)", f"KL = {fr['amari_natural_grad_final_kl']:.2e} (floor {fr['natural_gradient_kl_denominator_floor']:.0e})", (52, 211, 153)),
     ("Helstrom-Holevo SLD Quantum Fisher Info", f"I_Q = {fr['quantum_fisher_info_sld']:.4f} == Pauli-Y I_C = {fr['optimal_pauli_y_classical_fisher']:.4f}", (167, 139, 250)),
 ]
 for idx, (lbl, val, col) in enumerate(metrics):
