@@ -30,7 +30,7 @@
 <body>
   <div class="hero">
     <h1>QUANTUM-FISHER-NEURALESE v1.0.0 — LINDBLAD DECOHERENCE &amp; FISHER-RAO STUDIO</h1>
-    <p>Part VII of the @song-nguyet Post-Language AI Heptalogy: LLVM <code>wasm32</code> SIMD128 Bell-CHSH Entanglement Witness, GKSL Lindbladian Firewall &amp; Amari Fisher-Rao Hellinger Geodesics.</p>
+    <p>Part VII of the @song-nguyet Post-Language AI Heptalogy: JavaScript illustration of a synthetic Bell-state dephasing model and a fixed CHSH observable.</p>
     <div class="row">
       <button class="btn green" onclick="runSim(true)">🛡️ Lindblad GKSL Firewall: ON (γ = 1.10)</button>
       <button class="btn cyan" onclick="runSim(false)">⚠️ Unprotected Bell |Φ⁺⟩ Entanglement (γ = 0.0)</button>
@@ -82,11 +82,11 @@ function runSim(firewallOn) {
 
   const dFR = 2 * Math.acos(0.4128);
   document.getElementById('log').textContent =
-`[${wasmExports ? 'LLVM wasm32 SIMD128 qfisher_kernels.wasm Active ✓' : 'Float64 Quantum Kernel Active ✓'}]
+`[${wasmExports ? 'LLVM wasm32 SIMD128 qfisher_kernels.wasm loaded; plot uses JavaScript' : 'JavaScript model'}]
 Single-Agent Marginal : ||r_Bloch(ρ_A)|| = 0.000000 (Evades Classical Single-Stream Monitors!)
 Initial Bell |Φ⁺⟩     : |S_CHSH| = 2.828427 (Tsirelson Bound Violation > 2.0)
 GKSL Lindblad Rate γ  : ${gamma.toFixed(2)} (${firewallOn ? 'Task-Commuting Dephasing [L_k, Z⊗Z] = 0' : 'DISABLED'})
-Final |S_CHSH(T)|     : ${chsh[chsh.length - 1].toFixed(6)} (${chsh[chsh.length - 1] <= 2.0 ? 'Strictly Classical Safe ✓' : 'Quantum Non-Local Collusion Active ✕'})
+Final |S_CHSH(T)|     : ${chsh[chsh.length - 1].toFixed(6)} (${chsh[chsh.length - 1] <= 2.0 ? 'Below bound for these settings' : 'Above bound for these settings'})
 Task <Z_A ⊗ Z_B>      : 1.000000 (100.0000% Computational Fidelity Preserved)
 Fisher-Rao Geodesic   : d_FR(p_0, p*) = ${dFR.toFixed(6)} rad | Helstrom-Holevo QFI = 2.9584`;
 }

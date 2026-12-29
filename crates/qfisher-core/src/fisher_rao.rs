@@ -11,6 +11,8 @@
 //!    Symmetric Logarithmic Derivative (SLD) `d(rho)/d(phi) = 0.5 * (rho L + L rho)`, proving
 //!    saturation of the Helstrom-Holevo Quantum Cramer-Rao Bound!
 
+pub const NATURAL_GRADIENT_KL_FLOOR: f64 = 1e-16;
+
 #[derive(Debug, Clone)]
 pub struct FisherRaoReport {
     pub simplex_dim: usize,
@@ -139,7 +141,7 @@ pub fn run_fisher_rao_and_qcrb_benchmark() -> FisherRaoReport {
     let p_e_fin = softmax(&theta_euc.iter().zip(scales.iter()).map(|(&th, &s)| th * s).collect::<Vec<_>>());
     let p_n_fin = softmax(&theta_nat.iter().zip(scales.iter()).map(|(&th, &s)| th * s).collect::<Vec<_>>());
     let kl_euc = kl_divergence(&p_star, &p_e_fin);
-    let kl_nat = kl_divergence(&p_star, &p_n_fin).max(1e-16);
+    let kl_nat = kl_divergence(&p_star, &p_n_fin).max(NATURAL_GRADIENT_KL_FLOOR);
 
     // 3. Helstrom-Holevo Quantum Cramer-Rao Bound (QCRB) via Symmetric Logarithmic Derivative (SLD)
     // Depolarized equatorial phase state: `rho(phi) = 0.5 * (I + v * (cos(phi) X + sin(phi) Y))`, visibility `v = 0.86`

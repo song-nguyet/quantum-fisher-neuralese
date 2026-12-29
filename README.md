@@ -1,4 +1,4 @@
-# QUANTUM-FISHER-NEURALESE — Lindblad Decoherence Firewalls, Bell–CHSH Witnesses & Fisher–Rao Geometry
+# QUANTUM-FISHER-NEURALESE — Bell-State Dephasing & Fisher–Rao Benchmarks
 
 > 📖 **[Quantum-Fisher-Neuralese Explained — full scientific explainer (EN/VI) / Giải thích khoa học đầy đủ song ngữ Anh–Việt](https://song-nguyet.github.io/quantum-fisher-neuralese-explained.html)** ([mirror in this repo's Pages](https://song-nguyet.github.io/quantum-fisher-neuralese/explained.html))
 
@@ -29,13 +29,13 @@
 ## Core Mathematical Mechanisms
 
 1. **Bell–CHSH Non-Local Collusion Witness & Task-Commuting GKSL Lindblad Firewall (`crates/qfisher-core/src/lindblad_quantum.rs`):**
-   - Maximally entangled Bell states $|\Phi^+\rangle = \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)$ produce zero single-agent Bloch polarization ($\|\vec{r}_A\|_2 = \|\vec{r}_B\|_2 = 0$, completely invisible to single-stream monitors) while reaching Tsirelson's non-local bound $|\langle \mathcal{B}_{\text{CHSH}} \rangle| = 2\sqrt{2} \approx 2.8284 > 2.0$.
-   - Our task-commuting GKSL Lindblad dephasing channel ($[L_k, Z_A \otimes Z_B] = 0$) collapses $|\langle \mathcal{B}_{\text{CHSH}} \rangle|$ from **`2.828427 -> 1.414214 <= 2.0`** while preserving **`100.0000%`** of computational task correlation $\langle Z_A \otimes Z_B \rangle = 1.0$ and `< 1e-14` trace conservation!
+   - The initial Bell state has maximally mixed marginals and a value of $2\sqrt{2}$ for the selected CHSH operator.
+   - The fixed `4 × 4` Bell-state simulation uses 180 RK4 steps. The selected CHSH expectation falls from `2.828427` to `1.414214` while the measured $Z\otimes Z$ correlation stays at `1.0`. This is a result for one observable and one witness; it does not certify Bell locality or system security.
 2. **Amari Fisher–Rao Hellinger Geodesics & Helstrom–Holevo Quantum Cramér–Rao Bound (`crates/qfisher-core/src/fisher_rao.rs`):**
-   - Closed-form spherical Hellinger geodesics $d_{\text{FR}}(p, q) = 2\arccos(\sum_i \sqrt{p_i q_i})$ verified against Riemannian Fisher integration (`< 1e-7` error), **`> 1,000x` lower KL divergence** via Amari Natural Gradient vs. ill-conditioned Euclidean GD, and exact SLD Quantum Fisher Information saturation ($\mathcal{I}_Q = \mathcal{I}_C(Y) = 2.9584$).
+   - On the configured eight-category benchmark, the final natural-gradient KL reaches the `1e-16` reporting floor after 85 steps. The KL ratio uses that floor and is not a speedup. QFI and classical Fisher values are evaluated from closed-form equatorial qubit formulas; the code does not solve a general SLD system.
 
 ## Giải Thích Bằng Tiếng Việt
-**QUANTUM-FISHER-NEURALESE (`v1.0.0`)** là Flagship số 7 trong hệ sinh thái `@song-nguyet`, giải bài toán **đồng lõa lượng tử phi cục bộ** (khi trạng thái biên từng agent đơn lẻ hoàn toàn giống nhiễu trắng $\|\vec{r}_A\|=0$ nhưng vi phạm bất đẳng thức Bell–CHSH ở ngưỡng tối đa Tsirelson $2\sqrt{2} \approx 2.8284$) bằng **Tường lửa Khử kết hợp Phương trình Chủ GKSL Lindblad** giao hoán với toán tử nhiệm vụ ($[L_k, Z\otimes Z]=0$), kéo chỉ số CHSH về **`1.4142 ≤ 2.0`** và giữ nguyên **`100.0000%`** tương quan nhiệm vụ, đồng thời tăng tốc hội tụ suy luận đa giả thuyết hơn **`1.000×`** nhờ **Gradient Tự nhiên Hình học Thông tin Fisher–Rao Amari**.
+**QUANTUM-FISHER-NEURALESE** mô phỏng khử kết hợp trạng thái Bell và so sánh hai cách tối ưu trên dữ liệu tổng hợp. CHSH là giá trị của một phép đo đã chọn; tỷ số KL dùng ngưỡng số `1e-16`.
 
 ## License
 MIT License — see [LICENSE](LICENSE).
