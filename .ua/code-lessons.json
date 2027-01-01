@@ -1,0 +1,1081 @@
+{
+  "version": 1,
+  "generatedAt": "2027-01-01T05:26:21Z",
+  "files": {
+    "README.md": {
+      "overview": "README của QUANTUM-FISHER-NEURALESE — tệp đầu tiên trong tour (bước 1). Nó tóm tắt mục tiêu dự án: mô phỏng khử kết hợp trạng thái Bell theo phương trình chủ GKSL Lindblad, dựng nhân chứng rối CHSH và benchmark hình học thông tin Fisher–Rao/QCRB trong Rust không dùng crate ngoài, kèm liên kết tới studio WASM, bài báo PDF và bản giải thích song ngữ. Quan trọng nhất, nó nêu rõ ranh giới bằng chứng: đây là formal-model studio trên hệ tổng hợp, không phải bằng chứng vật lý thực nghiệm.",
+      "sections": [
+        {
+          "title": "Tiêu đề và liên kết bài giải thích",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Khối mở đầu gồm tiêu đề và hai khối trích dẫn: liên kết tới bài giải thích khoa học song ngữ Anh–Việt (kèm bản mirror trên GitHub Pages của repo) và DOI Zenodo `10.5281/zenodo.25467777` cho phiên bản `1.0.0`, lưu trữ từ bản vá `v1.0.1` chỉ-dành-cho-lưu-trữ. Việc gắn DOI ngay dòng đầu là quy ước của các dự án nghiên cứu: người đọc cần trích dẫn được trước khi đọc nội dung.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Huy hiệu CI và telemetry",
+          "lineRange": [
+            8,
+            17
+          ],
+          "explanation": "Các badge HTML căn giữa cho biết trạng thái CI, studio WASM trực tuyến, bản phát hành v1.0.0 và cam kết \"Zero External Crates\". Ảnh `assets/qfisher_telemetry.png` chính là banner được sinh bởi `scripts/render_qfisher_telemetry.py` từ `artifacts/qfisher_telemetry.json`, nối bước tour này với bước 7 (telemetry và biểu đồ).",
+          "tourOrder": 1
+        },
+        {
+          "title": "Điểm vào và cam kết không phụ thuộc",
+          "lineRange": [
+            19,
+            27
+          ],
+          "explanation": "Ba liên kết hành động: studio tương tác, PDF biên dịch từ LaTeX và hub 3D của tác giả. Đoạn trích dẫn nêu quan hệ với hệ sinh thái \"Post-Language Scientific AI\" (phần VII) và liệt kê bốn trụ toán học: GKSL Lindblad, nhân chứng Bell–CHSH, hình học Fisher–Rao Amari–Čencov và biên QCRB Helstrom–Holevo. Câu về `External independent reproductions: 0` là điểm trung thực đáng chú ý — tài liệu tự giới hạn phạm vi bằng chứng là baseline mô hình hình thức chứ không phải vật lý thực nghiệm.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Hai cơ chế toán học cốt lõi",
+          "lineRange": [
+            29,
+            35
+          ],
+          "explanation": "Mục \"Core Mathematical Mechanisms\" mô tả bằng số cụ thể hai module lõi. Với `lindblad_quantum.rs`: trạng thái Bell khởi đầu có biên bị trộn cực đại, mô phỏng 4×4 dùng 180 bước RK4, kỳ vọng CHSH giảm `2.828427` → `1.414214` trong khi tương quan Z⊗Z giữ `1.0` — kèm tuyên bố rõ kết quả chỉ đúng cho một observable và một nhân chứng đã chọn. Với `fisher_rao.rs`: KL cuối chạm ngưỡng báo cáo `1e-16` sau 85 bước, tỷ số KL chỉ là ngưỡng chứ không phải tuyên bố tăng tốc, và QFI/Fisher được tính bằng công thức đóng qubit xích đạo thay vì giải hệ SLD tổng quát.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Bản tóm tắt tiếng Việt và giấy phép",
+          "lineRange": [
+            37,
+            41
+          ],
+          "explanation": "Hai câu tiếng Việt nhắc lại đúng phạm vi — CHSH là giá trị của một phép đo đã chọn, tỷ số KL dùng ngưỡng số `1e-16` — rồi tới dòng giấy phép MIT. Đây là ví dụ nhỏ về kỷ luật ghi nhãn: cùng một con số nhưng luôn kèm nghĩa thống kê, tránh cách đọc phóng đại.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "Cargo.toml": {
+      "overview": "Manifest workspace gốc của dự án (tour bước 2: kiến trúc Cargo). Tệp chỉ 11 dòng nhưng định hình toàn bộ cách build: khai báo hai thành viên `crates/qfisher-core` và `crates/qfisher-cli`, và bật tối ưu mạnh cho profile release. Không có `[dependencies]` ở cấp workspace vì mọi crate con đều độc lập khỏi thư viện bên ngoài.",
+      "sections": [
+        {
+          "title": "Khai báo workspace",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "`[workspace]` với `resolver = \"2\"` gom hai crate vào một cây mã nguồn và một thư mục `target/` chung, cho phép build/test cả dự án bằng một lệnh từ thư mục gốc. `members` là đường dẫn tương đối tới các crate; thêm crate mới chỉ cần thêm một dòng ở đây.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Tối ưu profile release",
+          "lineRange": [
+            8,
+            11
+          ],
+          "explanation": "`opt-level = 3` bật tối ưu tối đa, `lto = true` cho phép liên kết liên module để inline xuyên crate (quan trọng vì CLI gọi hàm lõi qua biên crate), còn `codegen-units = 1` gom toàn bộ biên dịch vào một đơn vị để có thêm khả năng tối ưu. Tất cả đánh đổi thời gian biên dịch để lấy hiệu năng chạy — hợp lý vì đây là mã mô phỏng số chạy theo lô, không phải vòng phát triển nóng.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/qfisher-core/Cargo.toml": {
+      "overview": "Manifest của crate thư viện lõi `qfisher-core` (tour bước 2). Tệp chứng minh bằng cấu trúc cam kết zero-dependency: mục `[dependencies]` hoàn toàn trống, nên mọi thứ từ kiểu số phức `C64` tới đại số ma trận 4×4 đều phải tự viết trong crate.",
+      "sections": [
+        {
+          "title": "Metadata gói",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "`name`, `version = \"1.0.0\"`, `edition = \"2021\"` và `license = \"MIT\"` khai báo danh tính crate; `description` dài mô tả phạm vi toán học (Lindblad, Bell-CHSH, Fisher–Rao). Không có trường `build-dependencies` hay `features`, nên build là hoàn toàn tất định và không cần sinh mã.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Danh sách phụ thuộc rỗng",
+          "lineRange": [
+            8,
+            8
+          ],
+          "explanation": "Mục `[dependencies]` để trống không phải là sơ suất mà là tuyên bố kiểm toán được: `cargo tree` sẽ chỉ trả về chính crate này. Hệ quả là toàn bộ số phức, đại số ma trận và hình học thông tin phải tự cài đặt trong `src/`, đổi lại mã nguồn có thể bị đọc và xác minh hết bởi con người.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/qfisher-cli/Cargo.toml": {
+      "overview": "Manifest của crate nhị phân `qfisher-cli` (tour bước 2), crate duy nhất được phép phụ thuộc — nhưng chỉ vào crate lõi nội bộ qua đường dẫn cục bộ. Cùng với manifest lõi, tệp này hoàn tất bức tranh \"chỉ một phụ thuộc nội bộ, không có crate bên ngoài\".",
+      "sections": [
+        {
+          "title": "Metadata CLI",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Bốn dòng package giống lõi nhưng không có `description`, vì đây là công cụ chạy một lần chứ không phải thư viện công bố. Việc thiếu mục `[[bin]]` nghĩa là Cargo dùng quy ước mặc định `src/main.rs` làm điểm vào.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Phụ thuộc nội bộ qua path",
+          "lineRange": [
+            7,
+            8
+          ],
+          "explanation": "`qfisher-core = { path = \"../qfisher-core\" }` liên kết hai crate trong cùng workspace mà không qua crates.io. Đây là cách thể hiện phụ thuộc một chiều (CLI → lõi) và không có chu trình; mọi crate ngoài vẫn bị cấm vì dòng này là phụ thuộc duy nhất trong toàn bộ đồ thị.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/qfisher-core/src/lib.rs": {
+      "overview": "Crate root của `qfisher-core` (tour bước 3) — chỉ hai dòng, nhưng vạch ra toàn bộ giao diện công khai của thư viện. Hai module `fisher_rao` và `lindblad_quantum` là hai trụ tính toán của dự án và là mọi thứ mà crate CLI hay bất kỳ người dùng nào có thể gọi.",
+      "sections": [
+        {
+          "title": "Hai module công khai",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "`pub mod` khai báo module và xuất đường dẫn `qfisher_core::lindblad_quantum` / `qfisher_core::fisher_rao` ra ngoài crate. Không có re-export `pub use`, nên API giữ nguyên cấu trúc module — điều này thấy rõ ở `main.rs`, nơi import theo đường dẫn đầy đủ. Thứ tự khai báo không ảnh hưởng build; chỉ cần nhớ cả hai module đều độc lập nhau nên có thể đọc theo bất kỳ thứ tự nào.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "crates/qfisher-core/src/lindblad_quantum.rs": {
+      "overview": "Module trụ thứ nhất (tour bước 4): mô phỏng ma trận mật độ 4×4 của trạng thái Bell hai agent dưới kênh khử kết hợp GKSL, dựng toán tử CHSH tối ưu Tsirelson và báo cáo sự sụp đổ của giá trị CHSH trong khi tương quan nhiệm vụ Z⊗Z được bảo toàn. Toàn bộ đại số số phức và ma trận được viết tay với mảng cố định `[[C64; 4]; 4]` để không cấp phát heap và dễ nhắm tới wasm32. Kiểm thử cuối tệp ghim các con số then chốt (CHSH khởi đầu 2√2, CHSH cuối < 1.42, coherence < 1e-7, ZZ = 1.0).",
+      "sections": [
+        {
+          "title": "Tài liệu module và phương trình GKSL",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Doc-comment khối (`//!`) trình bày mô hình: `rho` trong C^{4×4}, Hermitian, vết 1; trạng thái `|Phi+>` vi phạm bất đẳng thức Bell (`2√2 = 2.828427 > 2`) trong khi biên từng agent là `0.5 * I`, tức hoàn toàn không phân biệt được với nhiễu trắng. Phương trình chủ `-i[H,rho] + gamma * sum(L_k rho L_k† - 0.5 {L_k† L_k, rho})` với điều kiện `[L_k, Z⊗Z] = 0` là ý tưởng cốt lõi của \"firewall\": chỉ coherence rối bị xóa, tương quan nhiệm vụ được giữ.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kiểu số phức C64",
+          "lineRange": [
+            17,
+            55
+          ],
+          "explanation": "Cấu trúc `C64 { re: f64, im: f64 }` với `Copy` — copy rẻ nên toàn bộ đại số ma trận truyền theo giá trị. Có hằng `ZERO`, `ONE`, `I` dùng được trong ngữ cảnh `const` (nhờ `new` là `const fn`), cùng `conj`, `norm_sq`, `abs` và `scale`. Đây chính là thứ thay thế `num_complex` để giữ cam kết zero-dependency.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Toán tử Add/Sub/Mul",
+          "lineRange": [
+            57,
+            85
+          ],
+          "explanation": "Ba trait của `std::ops` được cài đặt thủ công để mã ma trận đọc tự nhiên như công thức toán. `Mul` dùng công thức `(ac-bd, ad+bc)`; điểm cần chú ý là `Mul` nhận `C64 * C64`, còn nhân số thực dùng `scale(s: f64)` — vì Rust không có nạp chồng toán tử cho `C64 * f64`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Đại số ma trận 4×4",
+          "lineRange": [
+            87,
+            153
+          ],
+          "explanation": "`type Mat4 = [[C64; 4]; 4]` là mảng cố định nằm trên stack. Các hàm `mat4_zero/add/sub/scale/dag/mul` và `mat4_trace_re` là các vòng lặp O(n³) đơn giản; `mat4_mul` nhân tích `aik` ra ngoài vòng trong để tránh copy lặp. `expect_hermitian` tính `Tr(rho * obs)` và chỉ lấy phần thực — hợp lệ vì với `rho` Hermitian và `obs` Hermitian, vết của tích là số thực.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Tích Kronecker và biên từng agent",
+          "lineRange": [
+            155,
+            180
+          ],
+          "explanation": "`kron2` ghép hai ma trận 2×2 thành 4×4 bằng chỉ số `2*i+k, 2*j+l`, cho phép viết `Z⊗Z` hay `Z⊗I` từ các ma trận Pauli. `marginal_a_bloch_norm` tính vết riêng phần: `rho_A[i,j] = sum_k rho[2i+k, 2j+k]`, rồi từ `r01` suy ra `rx = 2 Re`, `ry = -2 Im`, `rz = r00 - r11`; kết quả 0 chứng minh agent A không lộ thông tin gì.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Toán tử Bell CHSH",
+          "lineRange": [
+            182,
+            209
+          ],
+          "explanation": "`build_chsh_bell_operator` dựng `A0⊗(B0+B1) + A1⊗(B0-B1)` với `A0=Z`, `A1=X`, và các `B` xoay 45° (hệ số `1/√2`) — cấu hình đạt cực đại Tsirelson trên `|Phi+>`. Với trạng thái Bell này kỳ vọng đúng bằng `2√2`, nên con số 2.828427 xuất hiện trong telemetry không phải hằng số gán cứng mà được tính qua `expect_hermitian`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Vế phải phương trình Lindblad",
+          "lineRange": [
+            211,
+            228
+          ],
+          "explanation": "`lindblad_rhs` cài đúng công thức GKSL theo hai phần: giao hoán tử `-i[H, rho]` (phần Hamiltonian) và với mỗi `L_k` (tự dựng liên hợp bằng `dag`) số hạng tán xạ `L rho L† - 0.5(L†L rho + rho L†L)`. Mỗi bước thêm đều `mat4_add` trên stack, không cấp phát động — chi phí của một bước RK4 là hằng số dự đoán được.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kiểu báo cáo firewall",
+          "lineRange": [
+            230,
+            245
+          ],
+          "explanation": "`LindbladFirewallReport` là struct phẳng, `Clone`, không `Serialize` (JSON được định dạng thủ công ở CLI). Nó lưu cả snapshot đầu và cuối (`initial_*`/`final_*`), cờ `bell_violation_eliminated` và hai quỹ đạo `Vec<f64>` để phía biểu đồ hoặc phân tích có thể vẽ lại đường cong thay vì chỉ một điểm cuối.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Mô phỏng Bell + tích phân RK4",
+          "lineRange": [
+            247,
+            319
+          ],
+          "explanation": "Hàm chính dựng `|Phi+>` từ bốn phần tử `0.5`, chọn `H_task = 0.65 * Z⊗Z` và hai jump `Z⊗I`, `I⊗Z` — bộ đó giao hoán với `Z⊗Z` nên chỉ coherence `rho[0][3]` tắt dần. Vòng lặp dùng RK4 bốn bước có trọng số 1-2-2-1, sau đó **làm Hermitian chính xác** bằng `0.5*(next + next†)` — một chi tiết số học quan trọng để sai số vết không tích lũy. Cờ `bell_violation_eliminated` đòi khởi đầu > 2.80 và cuối ≤ 2.0, còn `task_fidelity_pct = final_zz/init_zz * 100`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kiểm thử ghim con số",
+          "lineRange": [
+            321,
+            340
+          ],
+          "explanation": "Test chạy 180 bước, `dt = 0.025`, `gamma = 1.10` — đúng tham số mà CLI dùng, nên CI thực chất là chứng minh telemetry không bị lệch. Năm nhóm assert ghim: biên từng agent < 1e-14, CHSH đầu = 2√2 trong 1e-12, CHSH cuối < 1.42 cùng coherence < 1e-7, tương quan ZZ trong 1e-13 và sai số vết < 1e-14. Chú ý ngưỡng `1.42` chứ không phải `< 2.0` — test mạnh hơn điều kiện báo cáo vì kết quả thực tế ghim ở `√2`.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "crates/qfisher-core/src/fisher_rao.rs": {
+      "overview": "Module trụ thứ hai (tour bước 5): hình học thông tin Fisher–Rao theo Amari–Čencov, gồm ba phần — xác minh đẳng cự giữa công thức đóng Hellinger `2*arccos(sum sqrt(pq))` và tích phân phần tử cung Riemann `ds² = sum dp²/p`, so sánh gradient tự nhiên Amari với gradient Euclid trên manifold logit dị hướng, và tính QFI/SLD cùng biên Helstrom–Holevo. Ranh giới trung thực được mã hóa ngay trong hằng `NATURAL_GRADIENT_KL_FLOOR`.",
+      "sections": [
+        {
+          "title": "Tài liệu module và ngưỡng KL",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "Doc-comment khối mô tả ba mục tiêu của module. `NATURAL_GRADIENT_KL_FLOOR = 1e-16` là hằng `pub` dùng chung cho cả lõi và CLI: khi KL của gradient tự nhiên được báo cáo là 1e-16, đó là mức sàn báo cáo (tức đã chạm độ chính xác số học), **không** phải tuyên bố tăng tốc thực nghiệm — cách mã hóa ràng buộc này thành hằng số khiến nó không thể bị mất khi viết báo cáo.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Kiểu báo cáo Fisher–Rao",
+          "lineRange": [
+            16,
+            30
+          ],
+          "explanation": "`FisherRaoReport` gom kết quả ba phần vào một struct `Clone`: khoảng cách đóng vs tích phân và sai số đẳng cự, KL cuối của hai optimizer, tỷ số `natural_gradient_precision_gain_x`, QFI theo SLD, hai giá trị Fisher cổ điển (Pauli-Y tối ưu và Pauli-X lệch) và cờ bão hòa QCRB. Hậu tố `_x` cho biết đơn vị của tỷ số là lần.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Tiện ích softmax và KL",
+          "lineRange": [
+            32,
+            46
+          ],
+          "explanation": "`softmax` trừ max trước khi `exp` — thủ thuật ổn định số chuẩn mực, không ảnh hưởng kết quả toán. `kl_divergence` bỏ qua các thành phần `target <= 1e-300` và kẹp mẫu số bằng `max(1e-300)` để tránh `0 * ln(0)` và chia cho 0; chiều tính là `KL(target || pred)` nên số hạng là `t * ln(t/p)`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Khoảng cách và trắc địa Hellinger",
+          "lineRange": [
+            48,
+            78
+          ],
+          "explanation": "`fisher_rao_distance` tính hệ số Bhattacharyya `bc` rồi kẹp về `[-1, 1]` trước `acos` — nếu thiếu kẹp, sai số dấu phẩy động có thể đẩy `bc` quá 1 và trả `NaN`. `fisher_rao_geodesic` làm việc trong không gian căn `psi = sqrt(p)` (mặt cầu Hellinger) và nội suy cung tròn lớn bằng `sin((1-t)w)/sin w` rồi bình phương trở về simplex; trường hợp `w ≈ 0` được xử lý sớm để tránh chia cho 0.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Xác minh đẳng cự bằng tích phân",
+          "lineRange": [
+            80,
+            103
+          ],
+          "explanation": "Trên simplex 8 chiều, tệp lấy hai phân bố `p0` và `p_star` lệch về hai biên, chia trắc địa thành 10.000 đoạn và cộng `sqrt(sum dp²/p_mid)` theo kiểu Riemann điểm giữa. So sánh với công thức đóng cho `geodesic_isometry_error` — chính con số 5.68e-8 trong telemetry. Đây là phép kiểm định nội tại: hai cách tính độc lập cùng một đại lượng.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Đua gradient Euclid vs tự nhiên",
+          "lineRange": [
+            105,
+            144
+          ],
+          "explanation": "Manifold là `theta -> softmax(S*theta)` với `scales` giảm dần (1.0 → 0.018), mô phỏng toạ độ logit có độ nhạy rất khác nhau. Gradient Euclid chỉ là `s_i * (p_i - p_star_i)` nên chiều có `s_i` nhỏ gần như đứng yên. Gradient tự nhiên dùng dạng đóng trong không gian `z` là `(p - p_star)/p` (nhân với Moore-Penrose của `diag(p) - ppᵀ`), lấy trung bình để triệt thành phần hằng, kẹp `±3.5` chống nhảy lớn và **chia lại cho `s_i`** — chính phép kéo-ngược này khử Jacobian điều kiện xấu, giải thích vì sao KL giảm cực nhanh.",
+          "tourOrder": 5
+        },
+        {
+          "title": "KL cuối, QFI qua SLD và Fisher cổ điển",
+          "lineRange": [
+            146,
+            170
+          ],
+          "explanation": "Sau 85 bước, KL Euclid (~0.5647) được so với KL tự nhiên lấy `max(NATURAL_GRADIENT_KL_FLOOR)` — nên tỷ số khổng lồ ~5.6e15 thực chất là `KL / 1e-16`. Với QCRB: trạng thái xích đạo suy giảm `v = 0.86` cho `I_Q = 4v² = 2.9584` (generator `exp(-i phi Z)` cho `L_SLD = 2vY`); đo `Y` tại `phi = 0` cho `I_C = 4v²` bão hòa đúng, còn đo `X` lệch tại `phi = 0.20` cho `I_C = 1.204 < I_Q`. Toàn bộ là công thức đóng cho qubit xích đạo, không giải SLD tổng quát.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Dựng báo cáo kết quả",
+          "lineRange": [
+            171,
+            185
+          ],
+          "explanation": "Khối struct literal đóng gói mọi giá trị đã tính: `simplex_dim`, sai số đẳng cự, hai KL, `natural_gradient_precision_gain_x = kl_euc / kl_nat` và ba số liệu QFI/Fisher. Cờ `qcrb_saturated_by_optimal_measurement` buộc cả hai điều kiện — Y khớp QFI trong `1e-12` và X nhỏ hơn QFI — nên một phép đo tình cờ gần đúng cũng không thể kích hoạt cờ.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Kiểm thử hình học và QCRB",
+          "lineRange": [
+            187,
+            206
+          ],
+          "explanation": "Test assert sai số trắc địa < 1e-6, tỷ số gain > 100 và cờ bão hòa QCRB. Vì benchmark không có tham số ngẫu nhiên, ba ngưỡng này đủ để phát hiện hồi quy ở cả ba phần: sai công thức Hellinger, thoái hóa gradient tự nhiên, hoặc lệch hằng số QFI.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "crates/qfisher-cli/src/main.rs": {
+      "overview": "Điểm vào nhị phân `qfisher-cli` (tour bước 6): chạy cả firewall Lindblad và benchmark Fisher–Rao/QCRB, định dạng kết quả thành chuỗi JSON bằng `format!` thủ công (không dùng crate `serde_json`), ghi ra `<out_dir>/qfisher_telemetry.json` và in ra stdout. Đây là cách tái tạo tất định toàn bộ số liệu của dự án bằng một lệnh — cũng là lệnh mà CI chạy để chống lệch telemetry.",
+      "sections": [
+        {
+          "title": "Import và phụ thuộc",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Chỉ dùng `std` (`env`, `fs`, `PathBuf`, `Instant`) và hai hàm công khai của crate lõi. Đường dẫn import đầy đủ `qfisher_core::fisher_rao::...` phản ánh việc `lib.rs` không re-export gì; ngoại lệ đáng chú ý là `NATURAL_GRADIENT_KL_FLOOR` được import trực tiếp để CLI in ra cùng KL — người đọc thấy ngay ngưỡng báo cáo.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Chạy hai benchmark và bắt thời gian",
+          "lineRange": [
+            9,
+            15
+          ],
+          "explanation": "`run_verification` trả `Result<(), String>` (không dùng crate `anyhow`) và tạo thư mục đầu ra trước. `Instant::now()` đặt trước cả hai lần chạy nên `runtime_ms` đo tổng chi phí tính toán; tham số firewall `(180, 0.025, 1.10)` khớp đúng test ở `lindblad_quantum.rs`, bảo đảm CLI và test kiểm cùng một cấu hình.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Mẫu chuỗi JSON và thứ tự tham số",
+          "lineRange": [
+            17,
+            42
+          ],
+          "explanation": "Một `format!` khổng lồ nhận 23 tham số theo đúng thứ tự xuất hiện trong chuỗi mẫu — điểm dễ lỗi nhất của tệp, vì mọi tham số đều cùng kiểu `Display` nên compiler không bắt được hoán vị. Trường `claim_scope` đặt cạnh số liệu nhằm ghi rõ phạm vi; độ chính xác in (`{:.6}`, `{:.10e}`, `{:.15}`) cố định để file JSON ổn định giữa các lần chạy, phục vụ so sánh sai số trong CI.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Ghi telemetry ra đĩa",
+          "lineRange": [
+            44,
+            47
+          ],
+          "explanation": "`fs::write` ghi chuỗi JSON vào `out_dir.join(\"qfisher_telemetry.json\")` và trả `Result` được chuyển thành `String` để hàm gọi xử lý; ngay sau đó `println!` in đúng nội dung ấy ra stdout. Một chuỗi duy nhất làm nguồn cho cả file lẫn log giúp tránh hai bản báo cáo lệch nhau.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Điểm vào main và xử lý lỗi",
+          "lineRange": [
+            49,
+            59
+          ],
+          "explanation": "`main` thu `env::args()` thành `Vec<String>`, lấy phần tử thứ hai (`args.get(2)`) làm thư mục đầu ra và mặc định `artifacts`; tham số thứ nhất (tên lệnh con) không được kiểm tra. Lỗi được in ra stderr qua `eprintln!` rồi `std::process::exit(1)`, nhờ vậy CI đánh dấu thất bại thay vì im lặng thành công.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "artifacts/qfisher_telemetry.json": {
+      "overview": "Bản ghi telemetry do CLI sinh ra (tour bước 7) — artifact được commit vào repo làm baseline cho script vẽ biểu đồ và cho bước so sánh telemetry ở CI. Nó chứa đúng hai khối kết quả: firewall GKSL và benchmark Fisher–Rao/QCRB, cộng metadata `engine`, `runtime_ms` và `claim_scope`.",
+      "sections": [
+        {
+          "title": "Metadata và phạm vi tuyên bố",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "Ba trường ngoài cùng: `engine` (tên + phiên bản), `runtime_ms` (thời gian đo được, thay đổi mỗi lần chạy nên CI phải bỏ qua trường này) và `claim_scope = synthetic_bell_rk4_fixed_chsh_and_analytical_qubit_fisher`, một dòng ghi rõ kết quả là mô phỏng tổng hợp với CHSH cố định và Fisher giải tích.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Khối firewall Lindblad",
+          "lineRange": [
+            5,
+            15
+          ],
+          "explanation": "Các con số then chốt: 180 bước RK4, biên từng agent đúng 0 (làm tròn 14 chữ số), CHSH từ `2.828427` xuống `1.414214` với cờ `bell_nonlocality_eliminated: true`, coherence từ `0.5` xuống `1.3e-9`, độ trung thành tương quan ZZ `100.0000%` và sai số vết `0.0` ở độ chính xác 15 chữ số. Đọc kèm README để thấy chú thích \"một observable, một nhân chứng\".",
+          "tourOrder": 7
+        },
+        {
+          "title": "Khối Fisher–Rao và QCRB",
+          "lineRange": [
+            16,
+            31
+          ],
+          "explanation": "Simplex 8 chiều, khoảng cách đóng `2.47283931` vs tích phân `2.47283925` (sai số 5.68e-8). Hai optimizer sau 85 bước: KL Euclid `0.56474415` so với KL tự nhiên `1.0e-16` — và dòng ngay dưới ghi rõ `natural_gradient_kl_denominator_floor: 1e-16`, nên tỷ số `5.65e15` phải được hiểu là `0.5647/1e-16` chứ không phải tăng tốc đo được. QFI `2.9584` bằng Fisher Pauli-Y, Pauli-X lệch chỉ `1.204193`, cờ QCRB bão hòa `true`.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "scripts/render_qfisher_telemetry.py": {
+      "overview": "Script Python dùng Pillow để render banner kiểm chứng (tour bước 7) từ chính `artifacts/qfisher_telemetry.json` — biến số liệu khô thành ảnh `assets/qfisher_telemetry.png` được nhúng trong README. Tệp minh họa khuôn mẫu \"artifact → hình ảnh tự sinh → hiển thị\" của repo, nhưng phần đồ thị lại vẽ từ công thức thay vì từ quỹ đạo thật.",
+      "sections": [
+        {
+          "title": "Import và nạp telemetry",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Script có docstring một dòng, `from __future__ import annotations`, và dùng `__file__` để suy ra `BASE` là thư mục gốc repo — nhờ vậy chạy được từ bất kỳ thư mục nào. Dữ liệu được `json.load` ngay ở module scope (không có `main()`), nên import script là chạy luôn toàn bộ phần vẽ.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Khung ảnh và font",
+          "lineRange": [
+            13,
+            19
+          ],
+          "explanation": "Tạo ảnh RGB 1360×580 nền xanh đen và ba đối tượng font: tiêu đề 25pt, phụ đề 16pt, monospace 14pt. Cả ba trỏ tới `/system/fonts/DroidSans*.ttf` — đường dẫn đặc thù Android, nên script chỉ chạy được trên môi trường có các tệp font này; đây là giả định môi trường cần lưu ý khi tái lập hình.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Tiêu đề và dòng phụ",
+          "lineRange": [
+            21,
+            32
+          ],
+          "explanation": "Hai lời gọi `d.text` vẽ tiêu đề dự án và dòng phụ; dòng phụ nội suy `DATA['runtime_ms']` để banner luôn khớp lần chạy đã sinh telemetry. Phần còn lại của dòng phụ là các từ khóa cố định (synthetic fixture, Amari, Helstrom–Holevo) nhằm định vị nhanh nội dung khoa học của hình.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Panel 1: đồ thị CHSH và Z⊗Z",
+          "lineRange": [
+            34,
+            61
+          ],
+          "explanation": "Panel trái vẽ hộp bo góc, đường ngưỡng vàng `|S_CHSH| <= 2.0` rồi hai đường cong. Quan trọng: đường CHSH **không** lấy từ mảng dữ liệu mà tái tạo bằng công thức trang trí `sqrt(2)*(1+2*coh)` với `coh = 0.5*exp(-4.4t)`; đường tương quan nhiệm vụ còn đơn giản hơn, là hằng `1.0`. Vì vậy hình là minh họa khái niệm — số liệu ghim chỉ nằm ở hai dòng chữ lấy từ JSON.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Panel 2: thẻ số liệu Fisher–Rao/QCRB",
+          "lineRange": [
+            63,
+            78
+          ],
+          "explanation": "Panel phải vẽ bốn thẻ bằng vòng lặp quy ước cách đều `92px`, mỗi thẻ là một nhãn + giá trị lấy trực tiếp từ khối `amari_fisher_rao_and_qcrb`. Dòng thứ ba in KL tự nhiên dạng `2e` kèm `floor {:.0e}` để người xem thấy ngay ngưỡng sàn; cuối cùng tạo thư mục `assets/` và `img.save(..., \"PNG\", optimize=True)`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Lưu ảnh PNG",
+          "lineRange": [
+            80,
+            83
+          ],
+          "explanation": "Đường dẫn đầu ra là `assets/qfisher_telemetry.png` dưới `BASE`; `os.makedirs` tạo thư mục nếu chưa có, rồi `img.save(..., \"PNG\", optimize=True)` ghi ảnh và `print` đường dẫn. Toàn bộ script chạy một mạch ở module scope, không có CLI argument hay hàm `main`, nên muốn đổi độ phân giải hay tên file phải sửa trực tiếp mã.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "wasm/qfisher_kernels.c": {
+      "overview": "Song song với đường Rust (tour bước 8), tệp C freestanding này xuất hai kernel cho trình duyệt bằng `wasm32` SIMD128: một bước khử kết hợp Lindblad trên ma trận mật độ Bell và tổng Bhattacharyya dùng làn `f64x2`. Nó cùng ý tưởng vật lý với `lindblad_quantum.rs` nhưng viết trực tiếp trên mảng `double`, không mang theo toàn bộ khung ma trận phức.",
+      "sections": [
+        {
+          "title": "Header và căn bậc hai tự viết",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Tệp chỉ `#include <wasm_simd128.h>`, không có `stdio`/`math.h` — tức là freestanding, thích hợp biên dịch với `--target=wasm32` và `--no-entry`. `fast_sqrt` dùng 8 vòng Newton, không cần phiên bản chính xác vì đây là kernel minh họa và đầu vào đã dương; trả 0 khi `x <= 0` chống chia cho 0.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Kernel khử kết hợp Lindblad",
+          "lineRange": [
+            11,
+            23
+          ],
+          "explanation": "State được đóng gói thành bốn `double`: `[rho00_re, rho33_re, rho03_re, rho03_im]`. Bước nhảy dùng khai triển Taylor bậc hai của `exp(-4 gamma dt)` (`1 - 4γdt + 8γ²dt²`), kẹp `decay` về 0 để không bao giờ đổi dấu; chỉ nhân `state[2]`, `state[3]` nên đường chéo và `<Z⊗Z>` không đổi. Giá trị trả về là CHSH `√2 (1 + 2|rho03|)` — cùng công thức mà `render_qfisher_telemetry.py` dùng để vẽ đồ thị.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tổng Bhattacharyya với SIMD f64x2",
+          "lineRange": [
+            25,
+            41
+          ],
+          "explanation": "Vòng lặp chính xử lý hai phần tử mỗi lần: `wasm_v128_load` nạp cặp `p`, `q`, nhân/bậc hai trên `v128_t` rồi cộng dồn. Điều kiện `i + 1 < n` cùng vòng đuôi vô hướng dùng `fast_sqrt` là điểm tinh tế: với `n` lẻ, phần tử cuối được xử lý tuần tự thay vì đọc tràn bộ nhớ.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "docs/qfisher_kernels.wasm": {
+      "overview": "Bản nhị phân WebAssembly 1.0 (1.587 byte) biên dịch từ `wasm/qfisher_kernels.c` bằng clang 21.1.8 (tour bước 8), được studio `docs/index.html` tải về để chạy kernel trong trình duyệt. Đây là tệp nhị phân, không phải văn bản: không đọc như mã nguồn mà kiểm tra phần header, section và bảng export để xác nhận đúng hai hàm mà trang web gọi.",
+      "sections": [
+        {
+          "title": "Cấu trúc nhị phân và các hàm export",
+          "lineRange": [
+            1,
+            22
+          ],
+          "explanation": "22 \"dòng\" chỉ là cách `wc -l` đếm ký tự xuống dòng trong byte stream; nội dung thật là header `\\0asm` + version `01 00 00 00` (WebAssembly 1.0), cùng các section type/function/table/memory/global/export/code/data. Bảng export cho thấy ba thứ trang web dùng được: `memory`, `wasm_lindblad_dephase_step` và `wasm_bhattacharyya_simd` (khớp hai `export_name` trong tệp C), kèm các ký hiệu nội bộ `__wasm_call_ctors`, `__dso_handle`, `__stack_*`, `__heap_*` do toolchain sinh. Custom section `target_features` xác nhận `+simd128` (cùng `bulk-memory`, `mutable-globals`, ...) và `producers` ghi `clang 21.1.8`, nên trình duyệt phải hỗ trợ WebAssembly SIMD mới chạy được; trang web cần `WebAssembly.instantiate` với đối tượng import rỗng trước khi gọi hai hàm này.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "docs/index.html": {
+      "overview": "Trang studio web tương tác của dự án (bước tour 9): một trang HTML tự chứa gồm phần trình bày, hai nút bật/tắt tường lửa GKSL, một canvas vẽ đồ thị CHSH và khung log kết quả. Trang cố gắng tải kernel WebAssembly `qfisher_kernels.wasm` (bước tour 8) trước khi chạy mô phỏng, nhưng thực tế toàn bộ phép tính biểu đồ và nhật ký đều thực hiện bằng JavaScript thuần với hằng số hardcode. Nó là minh họa trực quan cho mô hình dephasing Bell-state, đồng thời là ví dụ đáng chú ý về khoảng cách giữa những gì trang quảng cáo và những gì mã thực sự làm.",
+      "sections": [
+        {
+          "title": "Phần đầu, CSS và thẻ chia sẻ",
+          "lineRange": [
+            1,
+            29
+          ],
+          "explanation": "Phần `<head>` khai báo charset, viewport, tiêu đề trang và một khối CSS nhỏ dùng biến màu (`--bg`, `--panel`, `--emerald`, `--coral`...) cho giao diện tối. CSS còn định nghĩa lưới hai cột `.grid` tự thu về một cột khi màn hình dưới 760px, canvas và thẻ `<pre>` cho log. Các thẻ `og:*` và `twitter:card` chỉ phục vụ xem trước khi chia sẻ liên kết lên mạng xã hội, không ảnh hưởng logic.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Khối hero và hàng nút điều khiển",
+          "lineRange": [
+            30,
+            44
+          ],
+          "explanation": "Khối `.hero` giới thiệu tên công trình, ghi rõ đây là phần VII của bộ 'Post-Language AI Heptalogy' và là minh họa JavaScript cho một mô hình dephasing Bell-state tổng hợp. Hai nút bấm gọi trực tiếp `runSim(true)` (bật tường lửa với gamma = 1.10) và `runSim(false)` (tắt, gamma = 0), cạnh đó là liên kết tới bản phát hành và hub 3D. Bên dưới là lưới gồm canvas `#cv` (560x250) và khung log `#log`, là hai nơi duy nhất mà script sẽ cập nhật.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Khởi tạo WebAssembly",
+          "lineRange": [
+            45,
+            55
+          ],
+          "explanation": "Đoạn IIFE bất đồng bộ tải tệp `qfisher_kernels.wasm` bằng `fetch`, đổi sang `ArrayBuffer`, rồi gọi `WebAssembly.instantiate` và lưu `instance.exports` vào biến toàn cục `wasmExports`. Khối `try/catch` nuốt mọi lỗi nên trang vẫn chạy tiếp và gọi `runSim(true)` kể cả khi WASM không tải được. Điểm cốt lõi cần tinh ý: `wasmExports` về sau chỉ được kiểm tra khác null để chọn chuỗi log, chứ không có hàm xuất khẩu nào của WASM được gọi.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mô hình suy giảm coherence trong runSim",
+          "lineRange": [
+            57,
+            65
+          ],
+          "explanation": "`runSim(firewallOn)` chọn tốc độ gamma tương ứng với chế độ bật/tắt, đặt 90 bước với dt = 0.025 và khởi tạo `coh = 0.5` là độ lớn coherence ban đầu của trạng thái |Phi+>. Mỗi vòng lặp đẩy giá trị `sqrt(2) * (1 + 2*coh)` vào mảng `chsh`, rồi nhân coherence với hệ số suy giảm `exp(-4*gamma*dt)`. Công thức đóng này khớp với dephasing thuần trong lõi Rust, nhưng số bước 90 và dt 0.025 khác với mô phỏng RK4 180 bước của Rust, nên giá trị cuối chỉ xấp xỉ 1.414285 thay vì 1.414214.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Vẽ đồ thị CHSH trên canvas",
+          "lineRange": [
+            66,
+            82
+          ],
+          "explanation": "Đoạn này xóa canvas, vẽ đường ngưỡng cổ điển Bell = 2.0 bằng nét đứt màu vàng kèm nhãn chú thích, rồi ánh xạ mảng `chsh` sang tọa độ pixel và nối thành đường liền. Đường cong có màu xanh lục khi bật tường lửa và đỏ khi tắt, cho người xem thấy trực quan hiệu ứng của kênh dephasing. Các phép đổi tỷ lệ `(v - 1.0) / 2.1` chỉ để vẽ, không mang ý nghĩa vật lý.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Khung log kết quả và liên kết bài giải thích",
+          "lineRange": [
+            83,
+            96
+          ],
+          "explanation": "Phần còn lại tính `dFR = 2 * acos(0.4128)` rồi đổ một chuỗi văn bản nhiều dòng vào `#log`. Dòng đầu chỉ báo WASM đã tải hay chưa, các dòng sau liệt kê biên single-agent bằng 0, CHSH ban đầu 2.828427, tốc độ gamma, CHSH cuối và độ trung thực tương quan ZZ = 1.0. Đáng lưu ý là nhiều con số như QFI 2.9584 hay biên 0.000000 được viết cứng trong chuỗi, và hệ số Bhattacharyya 0.4128 không khớp với giá trị thật 0.328180 của phân phối trong repo (dẫn tới khoảng cách Fisher-Rao hiển thị thấp đi); cuối trang là liên kết tới `explained.html`.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "docs/explained.html": {
+      "overview": "Bài giải thích khoa học song ngữ Anh-Việt (bước tour 9), gồm 11 mục đi từ phạm vi trung thực của dự án, ma trận mật độ, Bell-CHSH, tường lửa Lindblad, hình học Fisher-Rao, gradient tự nhiên Amari, thông tin Fisher lượng tử/QCRB cho tới phần kiểm tra studio WASM, điểm yếu và phán quyết. Mỗi mục đặt bản tiếng Anh và tiếng Việt cạnh nhau trong lưới hai cột, kèm ô 'plain words', công thức và bảng số liệu đo lại độc lập bằng NumPy ngày 27/12/2026. Đây là tài liệu đối chiếu quan trọng vì nó chỉ rõ chỗ nào toán học đúng và chỗ nào phát ngôn của dự án vượt quá những gì đã xây dựng.",
+      "sections": [
+        {
+          "title": "Đầu trang, metadata và CSS song ngữ",
+          "lineRange": [
+            1,
+            35
+          ],
+          "explanation": "Phần `<head>` đặt mô tả meta nhấn mạnh các chủ đề Bell-CHSH, GKSL, Fisher-Rao, Amari và QFI, kèm ghi chú 'số đo lại độc lập và điểm yếu nói thẳng'. CSS định nghĩa bảng màu tối, lưới hai cột `.cols` tự gập dưới 820px, và các lớp trình bày đặc thù như `.plain` (nền xanh cho cách nói dễ hiểu), `.warn` (nền đỏ cho cảnh báo), `.formula` và bảng. Nhãn ngôn ngữ `.lang` có màu xanh cho tiếng Anh và màu hổ phách cho tiếng Việt.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Hero phương pháp và mục lục 11 phần",
+          "lineRange": [
+            36,
+            60
+          ],
+          "explanation": "Khối hero giới thiệu mục tiêu trang: giải thích lượng thông tin còn sống trong một kênh neuralese kiểu lượng tử giả định, bằng cả tiếng Anh lẫn tiếng Việt. Một đoạn ghi rõ phương pháp: mọi con số được tái lập độc lập bằng NumPy từ công thức đã công bố, còn số runtime Rust bị đánh dấu 'chưa đo lại' vì máy ảo không có `cargo`. Mục lục `<ol>` liệt kê đủ 11 mục song ngữ để người đọc neo nhanh theo chủ đề.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 1-2: phạm vi và ma trận mật độ biên vô hình",
+          "lineRange": [
+            61,
+            79
+          ],
+          "explanation": "Mục 1 nhắc lại rằng repo tự nhận là studio mô hình hình thức trên hệ tổng hợp, không phải vật lý thực nghiệm hay bằng chứng neuralese, và không có ánh xạ nào từ vector latent của LLM sang ma trận mật độ. Mục 2 giải thích trạng thái Bell |Phi+>, chỉ ra biên riêng của từng agent là I/2 với chuẩn vector Bloch bằng 0 trong khi tương quan chung đạt cực đại (ZZ = XX = 1, YY = -1). Điểm tinh tế được nêu thẳng: một cặp cổ điển chia sẻ bit bí mật cũng có biên như vậy, nên điều phân biệt Bell là tương quan ở mọi cơ sở, và đó là lý do cần phép thử CHSH.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 3-4: Bell-CHSH và tường lửa GKSL Lindblad",
+          "lineRange": [
+            80,
+            101
+          ],
+          "explanation": "Mục 3 trình bày bài toán CHSH với ngưỡng cổ điển 2 và ngưỡng Tsirelson 2 căn 2, dẫn toán tử B_CHSH = căn 2 (Z⊗Z + X⊗X) và xác nhận trị riêng cùng kỳ vọng 2.828427 trên |Phi+>, kèm hai lưu ý về nhiễu đo hữu hạn và việc hệ chỉ gồm hai qubit chứ không phải đa bên. Mục 4 viết phương trình chủ GKSL với H = 0.65 Z⊗Z và hai toán tử nhảy Z⊗I, I⊗Z giao hoán với nhiệm vụ, rồi báo cáo rằng tích phân RK4 độc lập 180 bước tái lập đúng telemetry: CHSH giảm còn 1.414214, coherence còn khoảng 1.26e-9, ZZ giữ 1.000000 và sai số vết cực đại 2.2e-16. Tác giả cũng thẳng thắn gọi đây là dephasing thuần, kênh duy nhất có hiệu ứng hàm mũ đơn giản.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 5: tường lửa thực sự giữ và phá gì",
+          "lineRange": [
+            102,
+            126
+          ],
+          "explanation": "Mục này là phần phản biện mạnh nhất: tường lửa giữ hoàn hảo tương quan cơ sở Z nhưng xóa sạch pha, nên ⟨X⊗X⟩ rơi từ 1 xuống khoảng 2.5e-9, tức độ trung thực nhiệm vụ cơ sở X gần như bằng 0. Trạng thái cuối chỉ là một lần tung xu cổ điển chia sẻ, nên câu 'giữ 100%' chỉ đúng cho toán tử giao hoán đã chọn trước. Mục còn nhấn mạnh CHSH dưới 2 với cài đặt cố định không đồng nghĩa phi cục bộ bị triệt tiêu: với coherence c > 0, CHSH tối ưu theo Horodecki là 2 căn(1 + 4c^2) vẫn lớn hơn 2 và trạng thái vẫn rối cho tới khi c bằng 0 chính xác. Một bảng song ngữ minh họa các mức c khác nhau với CHSH cố định, CHSH tối ưu và concurrence.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 6: geodesic Fisher-Rao kiểu Hellinger",
+          "lineRange": [
+            127,
+            137
+          ],
+          "explanation": "Mục 6 giải thích sinh động rằng phân phối xác suất sống trên một mặt cong (simplex) nên khoảng cách phải đo dọc theo geodesic, và ánh xạ căn bậc hai Hellinger biến nó thành góc trên mặt cầu bán kính 2. Công thức đóng là d_FR = 2 arccos(tổng căn(p_i q_i)), với hệ số metric ds^2 = tổng dp_i^2 / p_i. Số đo lại trên cặp 8 chiều hardcode: hệ số Bhattacharyya 0.328180, khoảng cách 2.47283931, sai số tích phân số 5.68e-8 và rõ ràng là sai số rời rạc hóa. Đoạn cuối lưu ý quy ước hệ số 2 khác với một số tài liệu trích nửa giá trị cho cùng hình học.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 7: gradient tự nhiên Amari và artifact cái sàn",
+          "lineRange": [
+            138,
+            150
+          ],
+          "explanation": "Mục 7 mô tả bài toán softmax KL cố tình ill-conditioned với thang logit trải 55 lần, đích p* biết trước và 85 bước tối ưu; gradient tự nhiên dùng nghịch đảo metric Fisher nên đạt KL khoảng 3e-17 còn GD Euclid dừng ở 0.5647. Con số 'precision gain' 15 chữ số trong telemetry bị chỉ ra là artifact: nó đúng bằng 0.5647 chia cho sàn hardcode 1e-16 (`.max(1e-16)`), nên đo cái sàn chứ không đo bộ tối ưu. Mục cũng nêu các kiểm tra công bằng (quét learning rate Euclid, Adam) và thừa nhận công thức tự nhiên dùng thẳng p*, learning rate không khớp nhau, và clamp/damping biến nó thành biến thể ổn định hóa thay vì bước Riemannian thuần.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 8: thông tin Fisher lượng tử và QCRB",
+          "lineRange": [
+            151,
+            161
+          ],
+          "explanation": "Mục 8 trình bày họ trạng thái qubit xích đạo rho(phi) = 1/2 (I + v(cos 2phi X + sin 2phi Y)) với v = 0.86, SLD L = 2vY và QFI = 4v^2 = 2.9584, khớp khi đo Fisher cổ điển Pauli-Y tại phi = 0. Phần phê bình liệt kê bốn điểm: mã Rust tính thẳng `4.0*v*v` mà không giải SLD; hệ số 4 phụ thuộc quy ước generator exp(-i phi Z) thay vì exp(-i phi Z/2); bão hòa chỉ đúng tại điểm vận hành đã biết vì trục đo tối ưu xoay theo phi; và một comment ghi phi = 0.15 trong khi mã dùng 0.20. Cuối cùng mục lưu ý chặn Holevo đa tham số, nơi các phép đo tối ưu có thể không tương thích, hoàn toàn chưa được chạm tới.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 9: kiểm tra studio WASM",
+          "lineRange": [
+            162,
+            172
+          ],
+          "explanation": "Mục 9 kiểm tra mã trang `index.html` và chỉ ra rằng module WASM được tải, khởi tạo xong rồi không bao giờ được gọi; biểu đồ thực chất là JavaScript với hằng số hardcode. Nó chỉ ra lỗi số cụ thể: `2*acos(0.4128)` cho 2.2905 trong khi hệ số Bhattacharyya thật là 0.328180 cho 2.4728, khiến khoảng cách hiển thị thấp hơn 7.4%. Ngoài ra JS chạy 90 bước thay vì 180, và kernel C dùng đa thức Taylor cắt ngắn 1 - 4 gamma dt + 8 gamma^2 dt^2 nên chỉ đúng gần điểm demo, vỡ khi gamma lớn (có thể trả 1.0 hoặc thậm chí coherence tăng gấp 5). Kết luận mục: không ảnh hưởng số của lõi Rust, nhưng dòng 'WASM SIMD128 Active' chỉ có nghĩa khởi tạo thành công.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 10-11, chân trang: điểm yếu và phán quyết",
+          "lineRange": [
+            173,
+            194
+          ],
+          "explanation": "Mục 10 gom các điểm yếu trung thực: không có cầu nối nào tới neuralese thực, phạm vi phát ngôn vượt quá cách xây dựng ở bốn chỗ (CHSH cài đặt cố định, trung thực chỉ cho ZZ, gain artifact sàn, studio hardcode sai và WASM trang trí), và phủ test mỏng với đúng 2 unit test cùng ngưỡng lỏng. Mục 11 kết luận toán học cốt lõi là kiến thức sách giáo khoa đúng, được cài đúng và tái lập được từng chữ số bằng NumPy, còn điểm yếu nằm ở phạm vi và trình bày. Chân trang ghi lại ngày đo lại độc lập và việc runtime Rust chưa đo lại vì thiếu `cargo`, kèm liên kết về trang chủ.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "lean/README.md": {
+      "overview": "Tài liệu hướng dẫn cho lớp hình thức hóa Lean 4 của dự án (bước tour 10): nó liệt kê hai module nguồn, cách chạy `lake build` với toolchain Lean 4.39+, và khẳng định các chứng minh không dùng `sorry`, axiom tùy chỉnh hay native evaluation. Tệp cũng nêu tên tám định lý chính và giới hạn phạm vi: đây là mô hình đại số rút gọn, không chứng minh tương đương với cài đặt Rust/Python/JavaScript/WASM hay các claim benchmark thực nghiệm. Đây là điểm vào nhanh nhất để hiểu cam kết 'kernel-only' của phần hình thức.",
+      "sections": [
+        {
+          "title": "Giới thiệu và danh sách tệp",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "README mở đầu bằng tuyên bố đây là đóng góp mô hình Lean 4 kiểu kernel-only cho phần đại số lõi của repo, và ghi chú nó phản chiếu bộ kiểm toán tại repository `neuralese-lean-verify`. Hai tệp được liệt kê rõ vai trò: `QuantumFisher.lean` là mô hình chính, còn `Basic.lean` chứa các bổ đề đại số hữu tỷ dùng chung. Cách trình bày ngắn gọn này giúp người đọc biết ngay thứ tự nên đọc.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Cách chạy và bảo đảm của kernel",
+          "lineRange": [
+            10,
+            22
+          ],
+          "explanation": "Mục Run yêu cầu toolchain Lean 4.39+ và lệnh duy nhất `cd lean && lake build`. Đoạn giải thích nhấn mạnh `decide +kernel` được dùng cho số học hữu hạn/chính xác, không có `sorry`, không có axiom tự định nghĩa và không có axiom native-evaluation; các axiom bắc cầu chỉ còn `propext`, `Classical.choice`, `Quot.sound`. Đây là những bảo đảm tin cậy quan trọng nhất của một đóng góp Lean vì chúng loại bỏ đường tắt phá vỡ tính chắc chắn của chứng minh.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Tên định lý chính và giới hạn phạm vi",
+          "lineRange": [
+            23,
+            29
+          ],
+          "explanation": "README liệt kê tám định lý tiêu biểu trong `QuantumFisher.lean`: trace, tương quan ZZ, giá trị CHSH, vi phạm ngưỡng cổ điển, coherence của trạng thái Bell, cùng các kết quả sau dephase (trạng thái dephase, trace, tương quan ZZ). Mục Scope nói thẳng đây chỉ là mô hình đại số rút gọn, không chứng minh sự tương đương với cài đặt đa ngôn ngữ của repo hay các claim benchmark thực nghiệm, và dẫn tới `AUDIT.md` của dự án kia để xem kiểm toán đầy đủ.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "lean/lakefile.toml": {
+      "overview": "Cấu hình gói Lake cho phần Lean 4 (bước tour 10): khai báo tên gói `neuralese-lean-quantum_fisher_neuralese`, phiên bản 1.0.0, target mặc định và một thư viện `NeuraleseVerify`. Tệp rất ngắn nhưng chính là thứ khiến `lake build` trong thư mục `lean/` biết phải biên dịch gì, và không khai báo dependency ngoài nào, khớp với cam kết không phụ thuộc bên ngoài của toàn dự án.",
+      "sections": [
+        {
+          "title": "Siêu dữ liệu gói và target mặc định",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "Ba dòng đầu đặt `name`, `version = \"1.0.0\"` và `defaultTargets = [\"NeuraleseVerify\"]`. Tên gói dùng tiền tố `neuralese-lean-` để phân biệt bản hình thức hóa với các phần khác của dự án. Target mặc định nghĩa là chạy `lake build` không tham số sẽ build đúng thư viện này.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Khai báo thư viện NeuraleseVerify",
+          "lineRange": [
+            4,
+            5
+          ],
+          "explanation": "Bảng `[[lean_lib]]` khai báo một thư viện Lean tên `NeuraleseVerify`, ứng với thư mục gốc `NeuraleseVerify/` chứa `Basic.lean` và `QuantumFisher.lean`. Không có mục `[[require]]` nào, nên gói hoàn toàn độc lập và cũng không dùng Mathlib; mọi thứ chỉ dựa trên `Std` có sẵn của Lean.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "lean/NeuraleseVerify.lean": {
+      "overview": "Tệp gốc của thư viện Lean (bước tour 10), chỉ gồm hai lệnh `import` nạp `NeuraleseVerify.Basic` và `NeuraleseVerify.QuantumFisher`. Nó là điểm vào của target `NeuraleseVerify` trong `lakefile.toml`, đảm bảo một lệnh build kiểm luôn cả bộ bổ đề hữu tỷ lẫn mô hình Bell/CHSH/dephasing.",
+      "sections": [
+        {
+          "title": "Nạp hai module con",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Hai dòng import theo thứ tự: `Basic` trước (cung cấp namespace `Neuralese` và các bổ đề hữu tỷ), rồi `QuantumFisher` (module chính, vốn cũng tự import `Basic`). Trong Lean 4, import chỉ đưa định nghĩa và định lý vào môi trường chứ không chạy mã, nên tệp gốc này thuần túy là danh sách module của thư viện. Việc giữ nó tối giản giúp kiểm toán viên thấy ngay toàn bộ phạm vi chứng minh nằm ở hai tệp con.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "overview": "Bộ bổ đề đại số hữu tỷ dùng chung cho lớp hình thức hóa Lean (bước tour 10). Tệp định nghĩa namespace `Neuralese` và chứng minh các tính chất cơ bản về thứ tự, phép nhân, phép chia và tổng trên kiểu `Rat` của Lean, không dùng Mathlib hay số thực dấu phẩy động. Nhờ vậy mọi tính toán phía sau đều chính xác tuyệt đối và kiểm được bằng kernel.",
+      "sections": [
+        {
+          "title": "Import, chú thích module và namespace",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Tệp chỉ import `Std`, không có Mathlib. Khối chú thích `/-! ... -/` giải thích triết lý: các repository trong hệ sinh thái đều mang tính số học, nên khung đại số được hình thức hóa trên `Rat` để mọi phép tính chính xác và kernel kiểm được, tránh hoàn toàn dấu phẩy động. Toàn bộ nội dung nằm trong `namespace Neuralese` để tránh đụng tên khi import.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Tính dương của hằng số và bình phương",
+          "lineRange": [
+            12,
+            28
+          ],
+          "explanation": "`rat_two_pos` chứng minh 0 < (2 : Rat) bằng `decide +kernel`, còn `rat_two_ne_zero` dùng chiến lược `grind`. Bổ đề `rat_mul_self_nonneg` chứng minh x*x >= 0 bằng cách tách trường hợp theo dấu của x qua `by_cases`, dùng `Rat.mul_nonneg` và `grind` để đổi (-x)*(-x) thành x*x. `rat_sq_nonneg` sau đó chuyển bài toán về dạng tích nhờ `grind`, minh họa cách kết hợp tactic tự động với các định lý có sẵn của `Rat`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Bổ đề chia, cộng, trừ và suy diễn thứ tự",
+          "lineRange": [
+            29,
+            46
+          ],
+          "explanation": "Hai bổ đề chia mở `Rat.div_def` để quy phép chia về phép nhân với nghịch đảo, rồi dùng `Rat.mul_nonneg`, `Rat.mul_pos` và `Rat.inv_pos` để suy ra dấu của thương. Các bổ đề còn lại (`rat_add_pos`, `rat_sub_nonneg_of_le`, `rat_le_of_sub_nonneg`, `rat_nonneg_of_sq_zero`) đều được chứng minh gọn bằng `grind`, tận dụng bộ lý luận tuyến tính và phi tuyến của Lean. Chúng là bộ công cụ sẽ được các bước chứng minh dấu/tính dương ở module `QuantumFisher` và mô hình khác dùng lại; namespace đóng lại ở dòng 46.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/QuantumFisher.lean": {
+      "overview": "Mô hình Lean 4 chính của dự án (bước tour 11): định nghĩa số đại số dạng a + b√2 trên `Rat` rồi dùng kernel Lean chứng minh chính xác các tính chất của trạng thái Bell |Phi+>, kênh dephasing cục bộ theo Z, giá trị CHSH 2√2 và √2, cùng một chứng nhân cầu Hellinger/Fisher-Rao hữu tỷ. Mọi định lý đều kết thúc bằng `decide +kernel` trên biểu diễn ma trận 4x4 dạng danh sách, không có `sorry` hay số thực. Đây là hình thức hóa phần đại số tương ứng với lõi Rust nhưng, như README nói rõ, không chứng minh tương đương với cài đặt hay benchmark thực nghiệm.",
+      "sections": [
+        {
+          "title": "Import, chú thích mô hình và namespace",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "Tệp import `NeuraleseVerify.Basic` rồi mở đầu bằng chú thích `/-!` tóm tắt ba mục tiêu: trạng thái Bell với Tr = 1, ZZ = 1 và CHSH = 2√2 (bình phương 8 > 4 nên vi phạm ngưỡng cổ điển); kênh dephasing cục bộ Z làm coherence rho03 từ 1/2 về 0 và CHSH = √2 (bình phương 2 < 4, nằm trong ngưỡng); và một chứng nhân Hellinger/Fisher-Rao hữu tỷ. Việc giữ số dạng a + b√2 thay vì xấp xỉ dấu phẩy động cho phép kernel so sánh hằng đẳng thức chính xác. Toàn bộ định nghĩa và định lý nằm trong namespace `Neuralese.QuantumFisher`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Số đại số Q2 và các phép toán",
+          "lineRange": [
+            18,
+            30
+          ],
+          "explanation": "`abbrev Q2 := Rat × Rat` định nghĩa số a + b√2 dưới dạng cặp (a, b), với `qadd` và `qneg` cộng/đổi dấu từng thành phần. `qmul` dùng quy tắc (a + b√2)(c + d√2) = (ac + 2bd) + (ad + bc)√2, trong đó số hạng `2*x.2*y.2` chính là chỗ √2 bình phương bằng 2. Hàm `q` chỉ là tiện ích tạo cặp, còn các hằng số `qzero`, `qone`, `qnegOne`, `qhalf` và `qInvSqrt2 = (0, 1/2)` (tức √2/2 = 1/√2) được khai báo sẵn để dùng về sau.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Trợ giúp ma trận 4x4 dạng danh sách",
+          "lineRange": [
+            31,
+            52
+          ],
+          "explanation": "Ma trận 4x4 được biểu diễn bằng `List (List Q2)`; các hàm `matAddQ`, `matScaleQ`, `matMulQ` duyệt qua `List.range 4` và dùng `getD` với mặc định `qzero` để truy cập an toàn. `matMulQ` cài nhân ma trận bằng `foldl` trên chỉ số trung gian k, còn `entryQ` và `traceQ` lấy phần tử và tổng đường chéo. `expectQ rho O` định nghĩa kỳ vọng là vết của rho*O, tức Tr(rho O), đúng cho ma trận mật độ và toán tử Hermitian. Cách viết này dù không hiệu quả bằng mảng cố định nhưng lại dễ để `decide +kernel` khử hoàn toàn.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Toán tử Pauli và trạng thái Bell",
+          "lineRange": [
+            53,
+            84
+          ],
+          "explanation": "Bốn ma trận `ZI`, `XI`, `IZ`, `IX` được viết tường minh dưới dạng bảng 4x4 với các phần tử `qone`, `qnegOne`, `qzero`, tương ứng toán tử Pauli trên qubit A hoặc B. `ZZ` được tính bằng `matMulQ ZI IZ`, còn `rhoBell` khai báo ma trận mật độ |Phi+> với các phần tử đường chéo (0,0), (3,3) và góc (0,3), (3,0) đều bằng `qhalf`. Việc chọn thứ tự cơ sở tính toán 00, 01, 10, 11 khớp với vị trí các phần tử trong `rhoBell` và `ZZ`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Kênh dephasing Z cục bộ",
+          "lineRange": [
+            85,
+            94
+          ],
+          "explanation": "`dephase rho` cài trung bình bốn Kraus `Z_A`, `Z_B` và `Z_A Z_B` (với hệ số 1/4) bằng cách lần lượt tính `ZI rho ZI`, `IZ rho IZ`, `ZZ rho ZZ` rồi cộng và nhân `q (1/4) 0`. Đây là kênh dephasing theo Z trên từng qubit, tương đương phép đo Z ngẫu nhiên; chú thích nhấn mạnh các Kraus đều giao hoán với toán tử nhiệm vụ `Z⊗Z`. `rhoDephased` là kết quả áp kênh lên `rhoBell`, dự kiến giữ lại hai phần tử đường chéo bằng 1/2 và xóa các phần tử góc.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Toán tử CHSH và chuẩn bình phương Q2",
+          "lineRange": [
+            95,
+            107
+          ],
+          "explanation": "`B0` và `B1` cài các toán tử tối ưu Tsirelson `(Z + X)/√2` và `(Z - X)/√2` trên qubit B bằng cách cộng `IZ` với `IX` hoặc `-IX` rồi nhân `qInvSqrt2`. `bellOperator` dựng `Z⊗(B0 + B1) + X⊗(B0 - B1)` theo đúng công thức CHSH, và `chsh rho` là `expectQ rho bellOperator`. Hàm `sqQ2 (a + b√2)` trả về a² + 2b², cho phép so sánh bình phương của CHSH với ngưỡng cổ điển 4 mà không cần khai căn (chú ý b là hệ số của √2 nên bình phương có hạng tử 2b²).",
+          "tourOrder": 11
+        },
+        {
+          "title": "Các định lý Bell, dephasing và bất biến nhiệm vụ",
+          "lineRange": [
+            108,
+            128
+          ],
+          "explanation": "Nhóm định lý đầu chứng minh cho trạng thái Bell: trace bằng 1, tương quan ZZ bằng 1, `chsh rhoBell = 0 + 2√2` (tức `q 0 2`), bình phương CHSH bằng 8 > 4 nên vi phạm ngưỡng cổ điển, và coherence rho03 = 1/2; tất cả bằng `decide +kernel`. Nhóm sau chứng minh ảnh của dephasing: `rhoDephased` đúng bằng ma trận đường chéo, trace = 1, ZZ = 1, CHSH = √2 (`q 0 1`), bình phương = 2 <= 4, coherence góc bằng 0, phép dephase lũy đẳng (`dephase rhoDephased = rhoDephased`), và `dephase_preserves_zz` khẳng định tương quan ZZ không đổi. Đây là phiên bản chính xác tuyệt đối của câu chuyện 'tường lửa giữ nhiệm vụ ZZ nhưng phá coherence và CHSH'.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Chứng nhân cầu Hellinger/Fisher-Rao hữu tỷ",
+          "lineRange": [
+            129,
+            144
+          ],
+          "explanation": "Hai vector `ha = [2/3, 2/3, 1/3]` và `hb = [1/3, 2/3, 2/3]` tượng trưng cho các phân phối đã đưa về điểm trên mặt cầu qua ánh xạ căn bậc hai, với `dotL` và `normSqL` tính tích vô hướng và chuẩn bình phương trên `List Rat`. Bốn định lý `decide +kernel` xác nhận cả hai vector đều có chuẩn 1, tích vô hướng bằng 8/9, và khoảng cách Hellinger bình phương 2 - 2*(8/9) = 2/9. Đây là lát cắt rời rạc, hữu tỷ của hình học Hellinger mà module Rust tính cho simplex 8 chiều; namespace đóng ở dòng 144.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "lean/lake-manifest.json": {
+      "overview": "Manifest do Lake sinh cho gói Lean (bước tour 11): phiên bản định dạng 1.3.0, thư mục `.lake/packages`, và quan trọng nhất là `packages: []` khẳng định gói không kéo theo dependency ngoài nào. Tệp cũng ghi tên gói khớp với `lakefile.toml` và `fixedToolchain: false`, tức dự án không ghim cứng toolchain trong tệp này.",
+      "sections": [
+        {
+          "title": "Toàn bộ manifest Lake",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Đây là một đối tượng JSON phẳng gồm sáu trường: `version` của định dạng manifest, `packagesDir` trỏ tới `.lake/packages`, mảng `packages` rỗng, `name` trùng tên gói trong `lakefile.toml` (dùng guillemets do có ký tự đặc biệt), `lakeDir` và cờ `fixedToolchain`. Mảng `packages` rỗng chính là bằng chứng máy đọc được cho cam kết không phụ thuộc ngoài của phần Lean, song hành với danh sách crate rỗng của Rust. Vì không có package nào, việc build chỉ cần toolchain Lean và mã trong thư mục `lean/`.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    ".github/workflows/ci.yml": {
+      "overview": "Workflow CI chính (bước tour 12) chạy khi push lên `main` hoặc có pull request: job `verify-rust-core` kiểm tra lõi Rust không phụ thuộc crate ngoài bằng `cargo test --release`, chạy CLI tất định `verify-all ./artifacts`, rồi dùng script Python so sánh telemetry vừa tạo với bản đã commit ở HEAD để chặn trôi số liệu. Cổng chống trôi bỏ qua các trường thời gian và dùng dung sai `rel_tol=1e-4`, `abs_tol=1e-6`. Đây là cơ chế biến các số liệu trong README và bài báo thành thứ được kiểm tự động thay vì chỉ là tuyên bố.",
+      "sections": [
+        {
+          "title": "Trigger, job và các bước kiểm thử Rust",
+          "lineRange": [
+            1,
+            19
+          ],
+          "explanation": "Workflow có tên 'Quantum-Fisher-Neuralese CI', kích hoạt trên push vào nhánh `main` và mọi pull request. Job duy nhất `verify-rust-core` chạy trên `ubuntu-latest`, checkout mã nguồn và cài Rust stable (cả hai action đều được ghim theo commit SHA kèm chú thích phiên bản). Sau đó là ba bước: chạy unit test ở chế độ release, chạy CLI `qfisher-cli verify-all ./artifacts`, và bắt đầu một heredoc Python để kiểm tra trôi telemetry; dòng 19 mở khối `run: |` của bước thứ ba.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Chuẩn hóa JSON và hàm so sánh đệ quy",
+          "lineRange": [
+            20,
+            56
+          ],
+          "explanation": "Script Python định nghĩa tập `VOLATILE` gồm các khóa thời gian như `runtime_ms`, `wall_clock_ms`, `generated_at` để loại trước khi so sánh, cùng ngưỡng `REL_TOL = 1e-4` và `ABS_TOL = 1e-6`. Hàm `clean` đệ quy bỏ các khóa đó khỏi dict lồng nhau, còn `diffs(a, b, path)` duyệt song song hai cấu trúc: xử lý riêng `bool` (vì trong Python bool là subclass của int, nên phải kiểm trước), so số bằng `math.isclose`, so dict theo tập khóa và đệ quy phần giao, so list theo độ dài rồi từng phần tử, và gom mọi sai khác kèm đường dẫn vào danh sách. Cách viết này cho phép báo cáo chính xác vị trí lệch thay vì chỉ báo cả tệp khác nhau.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Vòng lặp phát hiện trôi và mã thoát",
+          "lineRange": [
+            57,
+            76
+          ],
+          "explanation": "Vòng lặp duyệt mọi tệp `*.json` trong `artifacts/`, lấy phiên bản đã commit bằng `git show HEAD:<path>`; nếu tệp chưa được track thì chỉ in cảnh báo và bỏ qua. Tệp hiện tại được đọc và so với bản commit sau khi `clean`, mọi khác biệt gom vào `drift`. Nếu `drift` khác rỗng, script in tối đa 20 sai khác đầu mỗi tệp rồi gọi `sys.exit(1)` để đánh sập CI; ngược lại in thông điệp xác nhận khớp. Cơ chế này đảm bảo mọi thay đổi số học ngoài dung sai đều buộc phải cập nhật artifact đã commit một cách có chủ ý.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "overview": "Workflow phát hành đa nền tảng (bước tour 12), chạy khi push lên `main`, khi release được publish/edit hoặc khi kích hoạt thủ công, với quyền ghi nội dung để upload asset lên Release. Nó gồm hai job song song: `build-paper-pdf` biên dịch bài báo LaTeX bằng Tectonic và đính PDF cùng kernel WASM vào release, còn `build-native-binaries` dùng ma trận ba hệ điều hành để build `qfisher-cli` cho Linux x86_64, macOS arm64 và Windows x86_64. Cách tách job giúp lỗi biên dịch bài báo không chặn build binary và ngược lại.",
+      "sections": [
+        {
+          "title": "Trigger, quyền và phạm vi workflow",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Workflow kích hoạt theo ba đường: push vào `main`, sự kiện `release` với các kiểu `published` và `edited`, và `workflow_dispatch` để chạy tay. Khối `permissions` cấp `contents: write`, cần thiết vì các bước cuối dùng `gh release upload` để đính tệp vào GitHub Release. Việc cho chạy cả khi release bị chỉnh sửa nghĩa là asset có thể được đẩy lại và ghi đè (`--clobber`) khi cần.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Job biên dịch bài báo PDF bằng Tectonic",
+          "lineRange": [
+            13,
+            37
+          ],
+          "explanation": "Job `build-paper-pdf` checkout mã nguồn, cài Tectonic qua action được ghim SHA, rồi vào thư mục `paper` và chạy `tectonic -X compile main_quantum_fisher_neuralese.tex`, sau đó sao chép PDF kết quả thành `Quantum_Fisher_Neuralese_Paper_v1.0.pdf` ở thư mục gốc. Bước upload artifact luôn đính kèm cả PDF lẫn `docs/qfisher_kernels.wasm` để luôn có bản tải về ngay cả khi không phải sự kiện release. Bước cuối chỉ chạy với sự kiện release, kiểm tra biến `RELEASE_TAG` không rỗng rồi upload hai tệp lên release kèm `--clobber`; `GH_TOKEN` lấy từ `secrets.GITHUB_TOKEN`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Ma trận build binary native đa hệ điều hành",
+          "lineRange": [
+            38,
+            79
+          ],
+          "explanation": "Job `build-native-binaries` khai báo `strategy.fail-fast: false` để một nền tảng lỗi không hủy các nền tảng còn lại, và ma trận `include` gồm ba bộ ba `os`/`target`/`asset`: Ubuntu với `x86_64-unknown-linux-gnu`, macOS với `aarch64-apple-darwin`, Windows với `x86_64-pc-windows-msvc`. Sau khi cài Rust kèm target tương ứng, bước build chạy `cargo build --release --target ...` bằng shell bash, rồi sao chép `qfisher-cli` (hoặc `.exe` trên Windows) sang tên asset chuẩn hóa. Binary được upload thành artifact, và khi là sự kiện release thì đẩy lên Release với `gh release upload` sau khi kiểm tra tag. Nhờ ma trận này mỗi phiên bản có sẵn binary chạy trực tiếp cho cả ba nền tảng mà người dùng không cần cài Rust.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "paper/main_quantum_fisher_neuralese.tex": {
+      "overview": "Bài báo khoa học LaTeX của dự án (bước tour 13): phần mở đầu nêu mô phỏng ma trận mật độ Bell 4x4 dưới dephasing GKSL bằng 180 bước RK4, tiếp theo là mục về Bell-CHSH và định lý tương quan nhiệm vụ/CHSH được chọn, mục về hình học Fisher-Rao Amari-Cencov và QCRB, rồi mục telemetry với hình minh họa và bảng số liệu kiểm chứng. Bài báo giữ giọng thận trọng: abstract nói rõ kết quả không chứng nhận tính địa phương trên mọi cài đặt đo hay an ninh hệ triển khai, và mục telemetry thừa nhận cái sàn 1e-16 cũng như việc QFI dùng công thức đóng 4v² thay vì giải SLD số. Tệp này được workflow release biên dịch bằng Tectonic.",
+      "sections": [
+        {
+          "title": "Preamble, tiêu đề và tóm tắt",
+          "lineRange": [
+            1,
+            19
+          ],
+          "explanation": "Phần preamble dùng lớp `article` 11pt với geometry margin 1in, các gói amsmath, amssymb, amsthm, booktabs, graphicx và hyperref, rồi định nghĩa môi trường `theorem`. Tiêu đề đặt bài toán vào chủ đề 'Bell-State Dephasing and Fisher-Rao Benchmarks', tác giả là Song Nguyet Research Collective với nhãn release v1.0.0, tháng 12/2026. Abstract tóm tắt mô phỏng 180 bước RK4 cho CHSH từ 2.828427 xuống 1.414214 trong khi tương quan ZZ được bảo toàn, và nói rõ điều này không chứng nhận tính địa phương trên mọi cài đặt đo hay an ninh hệ thống; nó cũng nêu phần so sánh optimizer trên simplex tổng hợp và các công thức Fisher giải tích cho qubit xích đạo.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Mục Bell-CHSH và định lý tường lửa GKSL",
+          "lineRange": [
+            20,
+            27
+          ],
+          "explanation": "Mục đầu tiên giới thiệu hai agent chia sẻ ma trận mật độ Hermitian 4x4 với vết 1 và nửa xác định dương, rồi nhắc toán tử Tsirelson B_CHSH = Z⊗√2 Z + X⊗√2 X và chặn 2 cho mọi trạng thái tách được. Định lý 'Task Correlation and Selected CHSH Observable' chọn H_task = omega (Z⊗Z) và hai toán tử nhảy Z⊗I, I⊗Z, lập luận rằng kỳ vọng nhiệm vụ không đổi do giao hoán với Hamiltonian và cả hai jump. Định lý kết luận với |Phi+> và gamma > 0, độ lớn coherence suy giảm theo |rho_03(0)| e^{-4 gamma t} và CHSH được chọn tiến tới √2; chú ý phát biểu chỉ nói về CHSH đã chọn chứ không phải mọi cài đặt đo.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Mục hình học Fisher-Rao Amari-Cencov và QCRB",
+          "lineRange": [
+            28,
+            30
+          ],
+          "explanation": "Mục thứ hai phát biểu rằng trên simplex xác suất mở, metric Fisher-Rao invariant theo Markov là duy nhất và có dạng ds² = tổng (dp_i)²/p_i. Ánh xạ căn bậc hai Hellinger kéo lùi mặt cầu Euclid S_+ bán kính 2, nhờ đó có geodesic dạng đóng và gradient tự nhiên hiệp biến bất biến với việc tham số hóa ill-conditioned. Phần cuối liên hệ trạng thái mã pha rho_phi với phương trình SLD và bất đẳng thức QFI lớn hơn hoặc bằng Fisher cổ điển của mọi POVM, tức nội dung QCRB được dùng trong benchmark.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Mục telemetry, hình minh họa và bảng kiểm chứng",
+          "lineRange": [
+            31,
+            57
+          ],
+          "explanation": "Mục telemetry ghi rõ ba giới hạn: mẫu số KL của gradient tự nhiên bị sàn ở 1e-16 khi báo cáo, so sánh là loss cuối chứ không phải thời gian chạy, và QFI dùng công thức I_Q = 4v² cho họ pha giải tích với v = 0.86 mà không giải SLD ma trận bằng số. Hình `qfisher_telemetry.png` tóm tắt telemetry Rust gốc gồm CHSH giảm 2.8284 xuống 1.4142, độ trung thực 100%, so sánh natural gradient với GD và bão hòa QCRB. Bảng booktabs (với `resizebox` cho vừa trang) so sánh baseline 'không bảo vệ/Euclid' với cột Quantum-Fisher v1.0.0 ở năm chỉ số: chuẩn Bloch biên, CHSH được chọn, độ trung thực ZZ, KL sau 85 bước (tuyên bố lớn hơn 10^3 lần thấp hơn) và QCRB với Fisher Pauli-Y bằng QFI 2.9584. Tài liệu kết thúc ở dòng 57 bằng `end document`.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "CITATION.cff": {
+      "overview": "Siêu dữ liệu trích dẫn theo định dạng Citation File Format 1.2.0 (bước tour 13), cung cấp tiêu đề, phiên bản 1.0.0, ngày phát hành 15/12/2026, giấy phép MIT, URL repo, tác giả, từ khóa và DOI Zenodo. GitHub dùng tệp này để hiển thị nút 'Cite this repository' và sinh trích dẫn BibTeX/APA. Cùng với `.zenodo.json` và `codemeta.json` (không nằm trong danh sách bài học này), nó hoàn thiện hồ sơ công bố của dự án.",
+      "sections": [
+        {
+          "title": "Phiên bản, tiêu đề, giấy phép và liên kết",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Dòng đầu khai báo `cff-version: 1.2.0` và thông điệp mời trích dẫn khi dùng công trình trong nghiên cứu. `title` là tên dài nhắc đầy đủ ba chủ đề: tường lửa khử kết hợp Lindblad, nhân chứng rối Bell-CHSH và hình học thông tin Fisher-Rao Amari cho AI hậu ngôn ngữ. Các trường `version: 1.0.0`, `date-released: 2026-12-15`, `license: MIT` và hai URL repo (cho `url` và `repository-code`) xác định danh tính và điều kiện tái sử dụng của bản phát hành.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Tác giả, từ khóa và DOI",
+          "lineRange": [
+            9,
+            19
+          ],
+          "explanation": "Mục `authors` ghi một tác giả tập thể với alias `song-nguyet` và tên 'Song Nguyet Research Collective'. Danh sách `keywords` sáu mục phản ánh đúng các chủ đề kỹ thuật: quantum-information, lindblad-master-equation, fisher-rao-metric, information-geometry, bell-inequality và neuralese, giúp công trình dễ được tìm thấy khi lập chỉ mục. Dòng cuối ghim `doi: 10.5281/zenodo.25467777`, cùng DOI được nhắc trong `docs/explained.html`, nối bản phát hành GitHub với bản lưu trữ Zenodo.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    ".zenodo.json": {
+      "overview": "Tệp siêu dữ liệu lưu trữ Zenodo cho bản phát hành 1.0.0 của QUANTUM-FISHER-NEURALESE, được nhắc tới trong bước tour 13 (bài báo khoa học và siêu dữ liệu công bố). Nó mô tả gói phần mềm (tiêu đề, mô tả HTML, loại tải lên, ngày xuất bản, phiên bản, giấy phép MIT), tác giả, từ khóa và các định danh liên quan. Đáng chú ý là trường `notes` khóa chặt phạm vi bằng chứng: đây là formal-model studio trên hệ tổng hợp, không phải bằng chứng vật lý thực nghiệm hay neuralese, với số bản tái lập độc lập bằng 0 tính đến 2026-12-16.",
+      "sections": [
+        {
+          "title": "Định danh và thông tin phát hành",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Khối đầu tiên khai báo tiêu đề dài mang đủ ba trụ cột khoa học (tường lửa khử kết hợp Lindblad, nhân chứng rối Bell-CHSH, hình học thông tin Fisher–Rao Amari) và mô tả dạng HTML nhấn mạnh cam kết Rust/WebAssembly không phụ thuộc crate ngoài. Hai trường `upload_type: software`, `publication_date: 2026-12-15`, `version: 1.0.0` và `license: MIT` là các trường Zenodo chuẩn để tạo DOI và ghi nhận quyền sử dụng. Câu cuối của mô tả tái khẳng định ranh giới 'formal-model studio ... not empirical physics or neuralese evidence', đồng bộ với README và bài báo.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Tác giả và giấy phép",
+          "lineRange": [
+            8,
+            13
+          ],
+          "explanation": "Mảng `creators` gồm một tác giả duy nhất là Song Nguyệt, trực thuộc 'Independent Post-Language AI Research'. Cấu trúc `name`/`affiliation` theo đúng lược đồ Zenodo để hiển thị và trích dẫn tự động. Việc chỉ có một creator khớp với thông tin tác giả trong CITATION.cff và codemeta.json.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Từ khóa mô tả chủ đề",
+          "lineRange": [
+            14,
+            21
+          ],
+          "explanation": "Sáu từ khóa tóm tắt các khái niệm cốt lõi của dự án: quantum-information, lindblad-master-equation, fisher-rao-metric, information-geometry, bell-inequality và neuralese. Chúng phục vụ tìm kiếm và phân loại trên Zenodo, đồng thời là tập từ khóa giống hệt trong codemeta.json — một dấu hiệu về tính nhất quán siêu dữ liệu giữa các định dạng.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Định danh liên quan",
+          "lineRange": [
+            22,
+            33
+          ],
+          "explanation": "Mảng `related_identifiers` nối bản lưu trữ với hai tài liệu trên GitHub bằng URL: CLAIMS.md với quan hệ `isDocumentedBy` (tài liệu mô tả các tuyên bố khoa học) và ROADMAP.md với quan hệ `isSupplementedBy` (tài liệu bổ trợ). Đây là các quan hệ DataCite chuẩn mà Zenodo dùng để hiển thị liên kết chéo, giúp người đọc truy vết tuyên bố và lộ trình phát triển của gói.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Ghi chú phạm vi bằng chứng",
+          "lineRange": [
+            34,
+            35
+          ],
+          "explanation": "Trường `notes` là nơi duy nhất ghi trạng thái tuyên bố: thuộc Neuralese Baseline 2026 (v5.0.0), phân loại 'Formal-model studio, layer VII', hệ tổng hợp và không phải bằng chứng vật lý/neuralese. Nó còn ghi rõ số bản tái lập độc lập bên ngoài là 0 tính đến 2026-12-16. Chi tiết này rất quan trọng vì nó ngăn người đọc diễn giải các con số telemetry (CHSH, QFI) như kết quả thực nghiệm.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "codemeta.json": {
+      "overview": "Tệp mô tả phần mềm theo chuẩn CodeMeta 2.0 (dựa trên schema.org), được nhắc tới trong bước tour 13 cùng với CITATION.cff và .zenodo.json. Nó định danh gói quantum-fisher-neuralese 1.0.0: tên, mô tả, giấy phép MIT dạng URL SPDX, kho mã nguồn, ngôn ngữ lập trình Rust và WebAssembly, tác giả, từ khóa, ngày xuất bản và hai liên kết tới CLAIMS.md và REPRO.md. Đây là bản siêu dữ liệu dành cho các trình thu thập học thuật và công cụ quản lý mã nguồn, bổ sung cho định dạng lưu trữ Zenodo.",
+      "sections": [
+        {
+          "title": "Ngữ cảnh và định danh gói",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Hai trường đầu `@context` và `@type` gắn tệp vào lược đồ CodeMeta 2.0 và kiểu `SoftwareSourceCode`, cho phép các bộ thu thập hiểu đây là mô tả mã nguồn phần mềm. Các trường `name`, `version`, `description` khớp với tên gói Cargo và các siêu dữ liệu khác, giữ nguyên câu tuyên bố ranh giới 'not empirical physics or neuralese evidence'. `license` trỏ tới URL SPDX của MIT thay vì chuỗi ngắn, còn `codeRepository` trỏ tới kho GitHub của dự án.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Ngôn ngữ lập trình",
+          "lineRange": [
+            9,
+            12
+          ],
+          "explanation": "Thuộc tính `programmingLanguage` liệt kê đúng hai ngôn ngữ chính của kho: Rust cho thư viện lõi/CLI và WebAssembly cho kernel SIMD128. Việc chỉ có hai mục phản ánh kiến trúc thực tế của repo, còn các script Python phục vụ render và CI không được xem là ngôn ngữ của sản phẩm chính.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Tác giả có cấu trúc",
+          "lineRange": [
+            13,
+            22
+          ],
+          "explanation": "Mảng `author` chứa một đối tượng kiểu `Person` với tên Song Nguyệt và một `affiliation` lồng kiểu `Organization` là 'Independent Post-Language AI Research'. Khác với Zenodo chỉ dùng chuỗi đơn giản, CodeMeta dùng cấu trúc schema.org đầy đủ, cho thấy cùng một tác giả được biểu diễn theo hai chuẩn khác nhau.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Từ khóa chủ đề",
+          "lineRange": [
+            23,
+            30
+          ],
+          "explanation": "Danh sách `keywords` gồm sáu mục trùng khớp hoàn toàn với `.zenodo.json`, từ quantum-information tới neuralese. Sự đồng nhất này giúp các chỉ mục học thuật gom nhóm nhất quán dù đọc từ nguồn Zenodo hay CodeMeta.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Ngày xuất bản và liên kết liên quan",
+          "lineRange": [
+            31,
+            36
+          ],
+          "explanation": "`datePublished: 2026-12-15` trùng với `publication_date` của bản lưu trữ, còn `relatedLink` là mảng URL trỏ tới CLAIMS.md (các tuyên bố khoa học) và REPRO.md (hướng dẫn tái lập). Khác với Zenodo có quan hệ phân loại rõ ràng (`isDocumentedBy`, `isSupplementedBy`), CodeMeta 2.0 chỉ dùng danh sách liên kết phẳng, nên vai trò của từng tệp được suy ra từ tên tệp.",
+          "tourOrder": 13
+        }
+      ]
+    }
+  }
+}

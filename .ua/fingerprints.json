@@ -1,0 +1,786 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "40109886148ef7d418823ce42951aba9d0fcbf2d",
+  "generatedAt": "2027-01-01T05:18:41.418Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "6d8b45dde9a33bac6959183874505b70133ce7e54c60e50d41a0420dc423f565",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "filePath": ".github/workflows/release_matrix_and_pdf.yml",
+      "contentHash": "c63c5d893a8400a733d4842189eb31fd859f90cb672ac34ee35cc7fbd902a116",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 80,
+      "hasStructuralAnalysis": false
+    },
+    ".zenodo.json": {
+      "filePath": ".zenodo.json",
+      "contentHash": "2dc815e24cf1c07449ea2f5369b9f4348597d30f6553a8dcd601b0e86d1d0c50",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "CITATION.cff": {
+      "filePath": "CITATION.cff",
+      "contentHash": "710d8da6038a0fb1cd580086ddbd79b6320cbba0d3913ba1bdf1d222f1271d63",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "Cargo.toml": {
+      "filePath": "Cargo.toml",
+      "contentHash": "e0f13635baa82556110a59f3ee363c894689ef572960c4c20ce4dba4e0fe5457",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "f6f64774694dfc03c2c9e43d0c24b189213a3c5caf229b980df5228c8bb0de1b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": false
+    },
+    "artifacts/qfisher_telemetry.json": {
+      "filePath": "artifacts/qfisher_telemetry.json",
+      "contentHash": "9dda27f36136a814d7b37ba7e832d27df82f32abfb9fa23a9dbfcd82a24967a0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": false
+    },
+    "codemeta.json": {
+      "filePath": "codemeta.json",
+      "contentHash": "ce625c9c2f694b8c94bfe083c97b2c98f9bae0879fcabd4a06662a8120dd15ab",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": false
+    },
+    "crates/qfisher-cli/Cargo.toml": {
+      "filePath": "crates/qfisher-cli/Cargo.toml",
+      "contentHash": "f1ec24da298a7d0f7c00b24e818f642d9ea678b000678409bc332cd8be28b37b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "crates/qfisher-cli/src/main.rs": {
+      "filePath": "crates/qfisher-cli/src/main.rs",
+      "contentHash": "0d556b180142ad7a6d4de6d9d7c968476f2ebea5cf73f894de2f2ab63b910ec2",
+      "functions": [
+        {
+          "name": "run_verification",
+          "owner": "",
+          "params": [
+            "out_dir"
+          ],
+          "returnType": "Result<(), String>",
+          "exported": false,
+          "lineCount": 39
+        },
+        {
+          "name": "main",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std",
+          "specifiers": [
+            "env"
+          ]
+        },
+        {
+          "source": "std",
+          "specifiers": [
+            "fs"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "PathBuf"
+          ]
+        },
+        {
+          "source": "std::time",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "qfisher_core::fisher_rao",
+          "specifiers": [
+            "run_fisher_rao_and_qcrb_benchmark",
+            "NATURAL_GRADIENT_KL_FLOOR"
+          ]
+        },
+        {
+          "source": "qfisher_core::lindblad_quantum",
+          "specifiers": [
+            "run_lindblad_entanglement_firewall"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "crates/qfisher-core/Cargo.toml": {
+      "filePath": "crates/qfisher-core/Cargo.toml",
+      "contentHash": "3c7a3d78348f8a821bb598f97efffd19fc910c9a5b7b3e319b5d65cf8dd66c53",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "crates/qfisher-core/src/fisher_rao.rs": {
+      "filePath": "crates/qfisher-core/src/fisher_rao.rs",
+      "contentHash": "fb291b384fcb8315f404cfce09f5c6b12939abbe5edd3ebd7ebb9739f12a4bf4",
+      "functions": [
+        {
+          "name": "softmax",
+          "owner": "",
+          "params": [
+            "logits"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "kl_divergence",
+          "owner": "",
+          "params": [
+            "target",
+            "pred"
+          ],
+          "returnType": "f64",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "fisher_rao_distance",
+          "owner": "",
+          "params": [
+            "p",
+            "q"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "fisher_rao_geodesic",
+          "owner": "",
+          "params": [
+            "p",
+            "q",
+            "t"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "run_fisher_rao_and_qcrb_benchmark",
+          "owner": "",
+          "params": [],
+          "returnType": "FisherRaoReport",
+          "exported": true,
+          "lineCount": 105
+        },
+        {
+          "name": "test_fisher_rao_geodesic_natural_gradient_and_qcrb",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 14
+        }
+      ],
+      "classes": [
+        {
+          "name": "FisherRaoReport",
+          "methods": [],
+          "properties": [
+            "simplex_dim",
+            "closed_form_fisher_rao_distance",
+            "integrated_riemannian_arc_length",
+            "geodesic_isometry_error",
+            "optimization_steps",
+            "euclidean_gd_final_kl",
+            "amari_natural_grad_final_kl",
+            "natural_gradient_precision_gain_x",
+            "quantum_fisher_info_sld",
+            "optimal_pauli_y_classical_fisher",
+            "suboptimal_pauli_x_classical_fisher",
+            "qcrb_saturated_by_optimal_measurement"
+          ],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "imports": [
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "FisherRaoReport",
+        "fisher_rao_distance",
+        "fisher_rao_geodesic",
+        "run_fisher_rao_and_qcrb_benchmark"
+      ],
+      "totalLines": 207,
+      "hasStructuralAnalysis": true
+    },
+    "crates/qfisher-core/src/lib.rs": {
+      "filePath": "crates/qfisher-core/src/lib.rs",
+      "contentHash": "3f040510a8d15f3cf764d5c1e8acc13397d1bab541f13f7f19df5af05bdcb459",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "crates/qfisher-core/src/lindblad_quantum.rs": {
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "contentHash": "de4e737d59b37b5de83c10682493c2f6d06d8eed128ea81b23d97814be51bdef",
+      "functions": [
+        {
+          "name": "new",
+          "owner": "C64",
+          "params": [
+            "re",
+            "im"
+          ],
+          "returnType": "Self",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "conj",
+          "owner": "C64",
+          "params": [],
+          "returnType": "Self",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "norm_sq",
+          "owner": "C64",
+          "params": [],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "abs",
+          "owner": "C64",
+          "params": [],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "scale",
+          "owner": "C64",
+          "params": [
+            "s"
+          ],
+          "returnType": "Self",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "add",
+          "owner": null,
+          "params": [
+            "rhs"
+          ],
+          "returnType": "Self",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "sub",
+          "owner": null,
+          "params": [
+            "rhs"
+          ],
+          "returnType": "Self",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "mul",
+          "owner": null,
+          "params": [
+            "rhs"
+          ],
+          "returnType": "Self",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "mat4_zero",
+          "owner": "",
+          "params": [],
+          "returnType": "Mat4",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "mat4_add",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "Mat4",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "mat4_sub",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "Mat4",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "mat4_scale",
+          "owner": "",
+          "params": [
+            "a",
+            "s"
+          ],
+          "returnType": "Mat4",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "mat4_dag",
+          "owner": "",
+          "params": [
+            "a"
+          ],
+          "returnType": "Mat4",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "mat4_mul",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "Mat4",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "mat4_trace_re",
+          "owner": "",
+          "params": [
+            "a"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "expect_hermitian",
+          "owner": "",
+          "params": [
+            "rho",
+            "obs"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "kron2",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "Mat4",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "marginal_a_bloch_norm",
+          "owner": "",
+          "params": [
+            "rho"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "build_chsh_bell_operator",
+          "owner": "",
+          "params": [],
+          "returnType": "Mat4",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "lindblad_rhs",
+          "owner": "",
+          "params": [
+            "rho",
+            "h_task",
+            "jumps",
+            "gamma"
+          ],
+          "returnType": "Mat4",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "run_lindblad_entanglement_firewall",
+          "owner": "",
+          "params": [
+            "steps",
+            "dt",
+            "gamma"
+          ],
+          "returnType": "LindbladFirewallReport",
+          "exported": true,
+          "lineCount": 71
+        },
+        {
+          "name": "test_lindblad_decoherence_firewall_eliminates_chsh_nonlocality_preserving_task",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 14
+        }
+      ],
+      "classes": [
+        {
+          "name": "C64",
+          "methods": [
+            "new",
+            "conj",
+            "norm_sq",
+            "abs",
+            "scale",
+            "add",
+            "sub",
+            "mul"
+          ],
+          "properties": [
+            "re",
+            "im"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "LindbladFirewallReport",
+          "methods": [],
+          "properties": [
+            "steps",
+            "marginal_single_agent_bloch_norm",
+            "initial_chsh_bell_value",
+            "final_chsh_bell_value",
+            "bell_violation_eliminated",
+            "initial_entanglement_coherence",
+            "final_entanglement_coherence",
+            "initial_task_zz_correlation",
+            "final_task_zz_correlation",
+            "task_fidelity_pct",
+            "max_trace_conservation_error",
+            "chsh_trajectory",
+            "coherence_trajectory"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::ops",
+          "specifiers": [
+            "Add",
+            "Mul",
+            "Sub"
+          ]
+        },
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "C64",
+        "new",
+        "conj",
+        "norm_sq",
+        "abs",
+        "scale",
+        "mat4_zero",
+        "mat4_add",
+        "mat4_sub",
+        "mat4_scale",
+        "mat4_dag",
+        "mat4_mul",
+        "mat4_trace_re",
+        "expect_hermitian",
+        "kron2",
+        "marginal_a_bloch_norm",
+        "build_chsh_bell_operator",
+        "lindblad_rhs",
+        "LindbladFirewallReport",
+        "run_lindblad_entanglement_firewall"
+      ],
+      "totalLines": 341,
+      "hasStructuralAnalysis": true
+    },
+    "docs/explained.html": {
+      "filePath": "docs/explained.html",
+      "contentHash": "5f12eb28eb79e4f0537ea76138774a29a51cd67fceb7a3498b8d4ad285cd049f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 195,
+      "hasStructuralAnalysis": false
+    },
+    "docs/index.html": {
+      "filePath": "docs/index.html",
+      "contentHash": "0847af3c634fee539394b11ad5a028e014ceccdbf9e8b732a50b851f0f3afc61",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 97,
+      "hasStructuralAnalysis": false
+    },
+    "docs/qfisher_kernels.wasm": {
+      "filePath": "docs/qfisher_kernels.wasm",
+      "contentHash": "b9c267b97b18c5f3ffe56ed9aee0198a118bf1759f4831c62c851dcc6fadf9a1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify.lean": {
+      "filePath": "lean/NeuraleseVerify.lean",
+      "contentHash": "534b1b1787daeb491eacced8032a99c3ea11143d0ec3d889370d73e134ab0d14",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "contentHash": "251509456e776a47470590d711d23d80d91ddafc0168cc429d2cb350f278ce41",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/QuantumFisher.lean": {
+      "filePath": "lean/NeuraleseVerify/QuantumFisher.lean",
+      "contentHash": "54dddb5a9a7bd22faa9c5cdf2c1ad0038e655e9162e4e2d49e4edcb10959cdd5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 145,
+      "hasStructuralAnalysis": false
+    },
+    "lean/README.md": {
+      "filePath": "lean/README.md",
+      "contentHash": "dff25ed5700f5021278853cc79143851b1c4b23ce30687518b35288e955da98d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lake-manifest.json": {
+      "filePath": "lean/lake-manifest.json",
+      "contentHash": "24b520464e0571c6ddc3219a6a4203aa09dd5158d1bc3caeddc1aa85bc00696a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lakefile.toml": {
+      "filePath": "lean/lakefile.toml",
+      "contentHash": "91c508abd1f0260af7b4f378118cfb534595d5babc65a9786dfd82907ad004fa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "paper/main_quantum_fisher_neuralese.tex": {
+      "filePath": "paper/main_quantum_fisher_neuralese.tex",
+      "contentHash": "2576de9a3e94537f571f49446ab4c85b4776e367767c5ec090ded1126e612ce5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/render_qfisher_telemetry.py": {
+      "filePath": "scripts/render_qfisher_telemetry.py",
+      "contentHash": "aeb3e95ec9534296afe5775b9ddb59e0ee99b4910c7746d79e645a739cf762c8",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image",
+            "ImageDraw",
+            "ImageFont"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "wasm/qfisher_kernels.c": {
+      "filePath": "wasm/qfisher_kernels.c",
+      "contentHash": "984ed1c597632c53c46bb41d55a5fad59f780369987764efd5374864cc8b5b3d",
+      "functions": [
+        {
+          "name": "fast_sqrt",
+          "owner": "",
+          "params": [
+            "x"
+          ],
+          "returnType": "double",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "wasm_lindblad_dephase_step",
+          "owner": "",
+          "params": [
+            "state",
+            "dt",
+            "gamma"
+          ],
+          "returnType": "double",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "wasm_bhattacharyya_simd",
+          "owner": "",
+          "params": [
+            "p",
+            "q",
+            "n"
+          ],
+          "returnType": "double",
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "wasm_simd128.h",
+          "specifiers": [
+            "wasm_simd128.h"
+          ]
+        }
+      ],
+      "exports": [
+        "wasm_lindblad_dephase_step",
+        "wasm_bhattacharyya_simd"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

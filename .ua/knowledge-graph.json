@@ -1,0 +1,2296 @@
+{
+  "version": "1.0.0",
+  "analysis": {
+    "version": 1,
+    "runId": "3e065f6a-3515-4288-bf70-5219153ff276",
+    "status": "complete",
+    "expectedFiles": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release_matrix_and_pdf.yml",
+      ".zenodo.json",
+      "CITATION.cff",
+      "Cargo.toml",
+      "README.md",
+      "artifacts/qfisher_telemetry.json",
+      "codemeta.json",
+      "crates/qfisher-cli/Cargo.toml",
+      "crates/qfisher-cli/src/main.rs",
+      "crates/qfisher-core/Cargo.toml",
+      "crates/qfisher-core/src/fisher_rao.rs",
+      "crates/qfisher-core/src/lib.rs",
+      "crates/qfisher-core/src/lindblad_quantum.rs",
+      "docs/explained.html",
+      "docs/index.html",
+      "docs/qfisher_kernels.wasm",
+      "lean/NeuraleseVerify.lean",
+      "lean/NeuraleseVerify/Basic.lean",
+      "lean/NeuraleseVerify/QuantumFisher.lean",
+      "lean/README.md",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "paper/main_quantum_fisher_neuralese.tex",
+      "scripts/render_qfisher_telemetry.py",
+      "wasm/qfisher_kernels.c"
+    ],
+    "completedFiles": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release_matrix_and_pdf.yml",
+      ".zenodo.json",
+      "CITATION.cff",
+      "Cargo.toml",
+      "README.md",
+      "artifacts/qfisher_telemetry.json",
+      "codemeta.json",
+      "crates/qfisher-cli/Cargo.toml",
+      "crates/qfisher-cli/src/main.rs",
+      "crates/qfisher-core/Cargo.toml",
+      "crates/qfisher-core/src/fisher_rao.rs",
+      "crates/qfisher-core/src/lib.rs",
+      "crates/qfisher-core/src/lindblad_quantum.rs",
+      "docs/explained.html",
+      "docs/index.html",
+      "docs/qfisher_kernels.wasm",
+      "lean/NeuraleseVerify.lean",
+      "lean/NeuraleseVerify/Basic.lean",
+      "lean/NeuraleseVerify/QuantumFisher.lean",
+      "lean/README.md",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "paper/main_quantum_fisher_neuralese.tex",
+      "scripts/render_qfisher_telemetry.py",
+      "wasm/qfisher_kernels.c"
+    ],
+    "failures": []
+  },
+  "project": {
+    "name": "quantum-fisher-neuralese",
+    "languages": [
+      "c",
+      "cff",
+      "html",
+      "json",
+      "lean",
+      "markdown",
+      "python",
+      "rust",
+      "tex",
+      "toml",
+      "wasm",
+      "yaml"
+    ],
+    "frameworks": [
+      "GitHub Actions"
+    ],
+    "description": "Dự án nghiên cứu mô phỏng động lực Lindblad GKSL cho trạng thái Bell, nhân chứng rối lượng tử CHSH và hình học thông tin Fisher–Rao của Amari trong Rust không phụ thuộc crate ngoài, kèm bản WASM SIMD128 và chứng minh Lean. Kho lưu trữ còn chứa paper LaTeX, tài liệu giảng giải và script tạo telemetry cho các benchmark tổng hợp.",
+    "analyzedAt": "2027-01-01T05:18:41.616Z",
+    "gitCommitHash": "40109886148ef7d418823ce42951aba9d0fcbf2d"
+  },
+  "nodes": [
+    {
+      "id": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "type": "file",
+      "name": "fisher_rao.rs",
+      "filePath": "crates/qfisher-core/src/fisher_rao.rs",
+      "summary": "Cài đặt hình học thông tin Fisher–Rao của Amari–Cencov, trắc địa cầu Hellinger, gradient tự nhiên và biên chặn lượng tử Helstrom–Holevo (QCRB) bằng Rust thuần không phụ thuộc crate ngoài.",
+      "tags": [
+        "quantum",
+        "information-geometry",
+        "fisher-rao",
+        "numerical-methods",
+        "qcrb"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Kiểm chứng số học bằng tích phân Riemann 10.000 đoạn và softmax ổn định số; các hàm trợ giúp softmax và kl_divergence là nội bộ (private)."
+    },
+    {
+      "id": "class:crates/qfisher-core/src/fisher_rao.rs:FisherRaoReport",
+      "type": "class",
+      "name": "FisherRaoReport",
+      "filePath": "crates/qfisher-core/src/fisher_rao.rs",
+      "lineRange": [
+        17,
+        30
+      ],
+      "summary": "Struct dữ liệu kết quả tổng hợp của bộ kiểm chứng: sai số đẳng cự trắc địa, KL cuối của gradient Euclid và gradient tự nhiên, hệ số lợi thế chính xác, thông tin Fisher lượng tử SLD và cờ bão hoà QCRB.",
+      "tags": [
+        "data-model",
+        "report",
+        "fisher-rao",
+        "quantum-metrology"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/fisher_rao.rs:fisher_rao_distance",
+      "type": "function",
+      "name": "fisher_rao_distance",
+      "filePath": "crates/qfisher-core/src/fisher_rao.rs",
+      "lineRange": [
+        50,
+        57
+      ],
+      "summary": "Tính khoảng cách Fisher–Rao dạng đóng 2·arccos(∑√(pᵢqᵢ)) trên đơn hình xác suất, kẹp độ tương đồng Bhattacharyya về đoạn [-1,1].",
+      "tags": [
+        "geometry",
+        "distance",
+        "fisher-rao",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/fisher_rao.rs:fisher_rao_geodesic",
+      "type": "function",
+      "name": "fisher_rao_geodesic",
+      "filePath": "crates/qfisher-core/src/fisher_rao.rs",
+      "lineRange": [
+        60,
+        78
+      ],
+      "summary": "Nội suy trắc địa Fisher–Rao trên cầu Hellinger tại tham số t trong [0,1], trả về p khi hai phân phối gần trùng nhau.",
+      "tags": [
+        "geometry",
+        "geodesic",
+        "fisher-rao",
+        "math"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/fisher_rao.rs:run_fisher_rao_and_qcrb_benchmark",
+      "type": "function",
+      "name": "run_fisher_rao_and_qcrb_benchmark",
+      "filePath": "crates/qfisher-core/src/fisher_rao.rs",
+      "lineRange": [
+        81,
+        185
+      ],
+      "summary": "Chạy toàn bộ bộ benchmark: kiểm chứng độ dài cung trắc địa bằng 10.000 đoạn, so sánh gradient Euclid với gradient tự nhiên Amari trên 85 bước, rồi tính QFI bằng SLD và độ bão hoà QCRB qua phép đo Pauli-Y tối ưu và Pauli-X lệch trục.",
+      "tags": [
+        "benchmark",
+        "optimization",
+        "qcrb",
+        "fisher-rao",
+        "simulation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/fisher_rao.rs:test_fisher_rao_geodesic_natural_gradient_and_qcrb",
+      "type": "function",
+      "name": "test_fisher_rao_geodesic_natural_gradient_and_qcrb",
+      "filePath": "crates/qfisher-core/src/fisher_rao.rs",
+      "lineRange": [
+        192,
+        205
+      ],
+      "summary": "Kiểm thử khẳng định sai số đẳng cự trắc địa dưới 1e-6, lợi thế gradient tự nhiên trên 100 lần và QCRB được bão hoà bởi phép đo tối ưu.",
+      "tags": [
+        "test",
+        "verification",
+        "qcrb",
+        "fisher-rao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:crates/qfisher-core/src/lib.rs",
+      "type": "file",
+      "name": "lib.rs",
+      "filePath": "crates/qfisher-core/src/lib.rs",
+      "summary": "Khai báo hai module công khai fisher_rao và lindblad_quantum, đóng vai trò crate root (điểm vào) của thư viện qfisher-core không phụ thuộc crate ngoài.",
+      "tags": [
+        "entry-point",
+        "barrel",
+        "rust",
+        "module"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tệp crate root chỉ gồm hai khai báo pub mod; các quan hệ import được bước hợp nhất tự động sinh."
+    },
+    {
+      "id": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "type": "file",
+      "name": "lindblad_quantum.rs",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "summary": "Mô phỏng động lực ma trận mật độ GKSL Lindblad cho trạng thái Bell hai agent, nhân chứng rối CHSH và tường lửa decoherence bảo toàn tác vụ cổ điển.",
+      "tags": [
+        "quantum",
+        "lindblad",
+        "density-matrix",
+        "entanglement",
+        "simulation"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Tự cài đặt số phức C64, ma trận 4×4 và tích Kronecker; tích phân RK4 bậc 4 kèm phép đối xứng Hermite sau mỗi bước."
+    },
+    {
+      "id": "class:crates/qfisher-core/src/lindblad_quantum.rs:C64",
+      "type": "class",
+      "name": "C64",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        20,
+        23
+      ],
+      "summary": "Kiểu số phức tối giản (re, im) với các hằng ZERO/ONE/I, phép liên hợp, chuẩn bình phương, modulus, nhân vô hướng và các phép toán cộng, trừ, nhân.",
+      "tags": [
+        "data-model",
+        "complex-numbers",
+        "math",
+        "primitive"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:crates/qfisher-core/src/lindblad_quantum.rs:LindbladFirewallReport",
+      "type": "class",
+      "name": "LindbladFirewallReport",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        231,
+        245
+      ],
+      "summary": "Struct báo cáo kết quả mô phỏng tường lửa Lindblad: giá trị CHSH ban đầu/cuối, độ rối ban đầu/cuối, tương quan ZZ tác vụ, độ trung thực tác vụ, sai số bảo toàn vết và quỹ đạo theo bước.",
+      "tags": [
+        "data-model",
+        "report",
+        "lindblad",
+        "entanglement"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:new",
+      "type": "function",
+      "name": "new",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        30,
+        32
+      ],
+      "summary": "Hàm dựng const tạo số phức C64 từ phần thực và phần ảo.",
+      "tags": [
+        "constructor",
+        "complex-numbers",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:conj",
+      "type": "function",
+      "name": "conj",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        34,
+        39
+      ],
+      "summary": "Trả về số phức liên hợp bằng cách đảo dấu phần ảo.",
+      "tags": [
+        "complex-numbers",
+        "math",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:norm_sq",
+      "type": "function",
+      "name": "norm_sq",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        41,
+        43
+      ],
+      "summary": "Tính bình phương modulus |z|² = re² + im² của số phức.",
+      "tags": [
+        "complex-numbers",
+        "math",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:abs",
+      "type": "function",
+      "name": "abs",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        45,
+        47
+      ],
+      "summary": "Tính modulus |z| của số phức bằng căn bậc hai của norm_sq.",
+      "tags": [
+        "complex-numbers",
+        "math",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:scale",
+      "type": "function",
+      "name": "scale",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        49,
+        54
+      ],
+      "summary": "Nhân số phức với một hệ số thực, giữ nguyên cả phần thực và phần ảo được co giãn.",
+      "tags": [
+        "complex-numbers",
+        "math",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:add",
+      "type": "function",
+      "name": "add",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        59,
+        64
+      ],
+      "summary": "Cài đặt trait Add để cộng hai số phức theo từng thành phần.",
+      "tags": [
+        "complex-numbers",
+        "operator",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:sub",
+      "type": "function",
+      "name": "sub",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        69,
+        74
+      ],
+      "summary": "Cài đặt trait Sub để trừ hai số phức theo từng thành phần.",
+      "tags": [
+        "complex-numbers",
+        "operator",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:mul",
+      "type": "function",
+      "name": "mul",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        79,
+        84
+      ],
+      "summary": "Cài đặt trait Mul thực hiện phép nhân số phức (ac−bd, ad+bc).",
+      "tags": [
+        "complex-numbers",
+        "operator",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "function",
+      "name": "mat4_zero",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        89,
+        91
+      ],
+      "summary": "Tạo ma trận 4×4 phức toàn số không dùng hằng C64::ZERO.",
+      "tags": [
+        "matrix",
+        "utility",
+        "quantum"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_add",
+      "type": "function",
+      "name": "mat4_add",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        93,
+        101
+      ],
+      "summary": "Cộng hai ma trận 4×4 phức theo từng phần tử.",
+      "tags": [
+        "matrix",
+        "operator",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_sub",
+      "type": "function",
+      "name": "mat4_sub",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        103,
+        111
+      ],
+      "summary": "Trừ hai ma trận 4×4 phức theo từng phần tử.",
+      "tags": [
+        "matrix",
+        "operator",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_scale",
+      "type": "function",
+      "name": "mat4_scale",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        113,
+        121
+      ],
+      "summary": "Nhân ma trận 4×4 phức với một số phức vô hướng.",
+      "tags": [
+        "matrix",
+        "operator",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_dag",
+      "type": "function",
+      "name": "mat4_dag",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        123,
+        131
+      ],
+      "summary": "Tính ma trận chuyển vị liên hợp (dagger) của ma trận 4×4 phức.",
+      "tags": [
+        "matrix",
+        "linear-algebra",
+        "quantum"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_mul",
+      "type": "function",
+      "name": "mat4_mul",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        133,
+        144
+      ],
+      "summary": "Nhân hai ma trận 4×4 phức bằng ba vòng lặp i-k-j.",
+      "tags": [
+        "matrix",
+        "multiplication",
+        "linear-algebra"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_trace_re",
+      "type": "function",
+      "name": "mat4_trace_re",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        146,
+        148
+      ],
+      "summary": "Tính phần thực của vết ma trận 4×4.",
+      "tags": [
+        "matrix",
+        "trace",
+        "linear-algebra"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:expect_hermitian",
+      "type": "function",
+      "name": "expect_hermitian",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        150,
+        153
+      ],
+      "summary": "Tính giá trị kỳ vọng Tr(ρ·O) của toán tử Hermite O trong trạng thái ρ.",
+      "tags": [
+        "expectation",
+        "quantum",
+        "matrix"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:kron2",
+      "type": "function",
+      "name": "kron2",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        155,
+        167
+      ],
+      "summary": "Tính tích Kronecker của hai ma trận phức 2×2, cho ra ma trận 4×4 cho hệ hai qubit.",
+      "tags": [
+        "matrix",
+        "tensor-product",
+        "quantum"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:marginal_a_bloch_norm",
+      "type": "function",
+      "name": "marginal_a_bloch_norm",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        171,
+        180
+      ],
+      "summary": "Tính chuẩn vector Bloch của trạng thái biên rút gọn của agent A (lấy vết hệ B); giá trị 0 nghĩa là trạng thái biên trông như nhiễu trắng hoàn toàn.",
+      "tags": [
+        "quantum",
+        "reduced-state",
+        "bloch-vector",
+        "entanglement"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:build_chsh_bell_operator",
+      "type": "function",
+      "name": "build_chsh_bell_operator",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        185,
+        209
+      ],
+      "summary": "Dựng toán tử CHSH tối ưu Tsirelson B = A0⊗(B0+B1) + A1⊗(B0−B1) với A0=Z, A1=X, B0=(Z+X)/√2 và B1=(Z−X)/√2.",
+      "tags": [
+        "quantum",
+        "chsh",
+        "bell-inequality",
+        "operator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "type": "function",
+      "name": "lindblad_rhs",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        213,
+        228
+      ],
+      "summary": "Tính vế phải phương trình chủ GKSL: −i[H,ρ] cộng tổng số hạng tiêu tán Lindblad cho từng toán tử nhảy với tốc độ gamma.",
+      "tags": [
+        "lindblad",
+        "gksl",
+        "open-quantum-system",
+        "master-equation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "type": "function",
+      "name": "run_lindblad_entanglement_firewall",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        249,
+        319
+      ],
+      "summary": "Tích phân RK4 bậc 4 quỹ đạo ma trận mật độ từ trạng thái Bell |Φ+⟩ dưới H_task = 0.65·Z⊗Z và hai toán tử dephasing, ghi lại quỹ đạo CHSH/độ rối và kiểm tra bảo toàn vết cùng tương quan tác vụ.",
+      "tags": [
+        "simulation",
+        "lindblad",
+        "rk4",
+        "entanglement-firewall",
+        "quantum"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:crates/qfisher-core/src/lindblad_quantum.rs:test_lindblad_decoherence_firewall_eliminates_chsh_nonlocality_preserving_task",
+      "type": "function",
+      "name": "test_lindblad_decoherence_firewall_eliminates_chsh_nonlocality_preserving_task",
+      "filePath": "crates/qfisher-core/src/lindblad_quantum.rs",
+      "lineRange": [
+        326,
+        339
+      ],
+      "summary": "Kiểm thử khẳng định trạng thái biên agent A im lặng, CHSH ban đầu đạt Tsirelson 2√2, sau tường lửa giảm dưới 1.42 kèm độ rối dưới 1e-7, tương quan ZZ tác vụ xấp xỉ 1 và sai số bảo toàn vết dưới 1e-14.",
+      "tags": [
+        "test",
+        "verification",
+        "lindblad",
+        "chsh"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "type": "pipeline",
+      "name": "ci.yml",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "Workflow GitHub Actions chạy kiểm thử Rust không phụ thuộc crate ngoài (cargo test --release), xác minh CLI tất định qfisher-cli verify-all trên ./artifacts, và cổng chống lệch telemetry bằng Python so sánh JSON hiện tại với HEAD (bỏ qua trường thời gian, rel_tol=1e-4, abs_tol=1e-6).",
+      "tags": [
+        "ci-cd",
+        "rust",
+        "telemetry",
+        "verification",
+        "github-actions"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Job duy nhất verify-rust-core cài toolchain ổn định, sau đó dùng inline Python trong bước run để lọc các khóa biến động như runtime_ms/wall_clock_ms và so khớp artifact đã commit."
+    },
+    {
+      "id": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "type": "pipeline",
+      "name": "release_matrix_and_pdf.yml",
+      "filePath": ".github/workflows/release_matrix_and_pdf.yml",
+      "summary": "Workflow phát hành gồm hai job: biên dịch paper LaTeX bằng Tectonic rồi upload PDF cùng WASM SIMD kernel, và build binary native qfisher-cli theo ma trận Linux x86_64, macOS arm64, Windows x86_64; artifacts và tệp được đính kèm vào GitHub Release khi sự kiện release được kích hoạt.",
+      "tags": [
+        "ci-cd",
+        "release",
+        "deployment",
+        "latex",
+        "cross-platform"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng ma trận include với fail-fast: false, quyền contents: write và gh release upload --clobber cho cả PDF/WASM lẫn từng binary theo nền tảng."
+    },
+    {
+      "id": "config:.zenodo.json",
+      "type": "config",
+      "name": ".zenodo.json",
+      "filePath": ".zenodo.json",
+      "summary": "Siêu dữ liệu lưu trữ Zenodo cho bản phát hành 1.0.0, mô tả phần mềm mô phỏng Lindblad GKSL, nhân chứng rối Bell–CHSH và hình học thông tin Fisher–Rao, kèm giấy phép MIT và trạng thái tuyên bố (formal-model studio, không phải bằng chứng vật lý thực nghiệm).",
+      "tags": [
+        "configuration",
+        "metadata",
+        "zenodo",
+        "archiving"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "Cargo.toml",
+      "summary": "Tệp manifest workspace Cargo khai báo hai thành viên qfisher-core và qfisher-cli, đồng thời bật tối ưu bản phát hành (opt-level 3, LTO, codegen-units 1).",
+      "tags": [
+        "configuration",
+        "cargo",
+        "rust",
+        "build-system",
+        "workspace"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Tài liệu tổng quan dự án giới thiệu mô phỏng khử kết hợp trạng thái Bell, nhân chứng CHSH và hình học Fisher–Rao, tóm tắt hai cơ chế toán học cốt lõi, liên kết DOI Zenodo/bản WASM/bản PDF và ghi rõ giới hạn bằng chứng cùng giấy phép MIT.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "quantum-information"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:codemeta.json",
+      "type": "config",
+      "name": "codemeta.json",
+      "filePath": "codemeta.json",
+      "summary": "Tệp siêu dữ liệu CodeMeta 2.0 mô tả phần mềm bằng ngôn ngữ Rust và WebAssembly, tác giả, giấy phép MIT, từ khóa nghiên cứu và các liên kết liên quan (CLAIMS.md, REPRO.md).",
+      "tags": [
+        "configuration",
+        "metadata",
+        "codemeta",
+        "research-software"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:lean/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "lean/README.md",
+      "summary": "Tài liệu hướng dẫn thư mục chứng minh Lean 4: liệt kê các module QuantumFisher.lean và Basic.lean, cách chạy lake build bằng toolchain Lean 4.39+, các tên định lý chính và giới hạn phạm vi của mô hình đại số rút gọn.",
+      "tags": [
+        "documentation",
+        "lean",
+        "verification",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:lean/lake-manifest.json",
+      "type": "config",
+      "name": "lake-manifest.json",
+      "filePath": "lean/lake-manifest.json",
+      "summary": "Manifest của Lake ghi phiên bản định dạng 1.3.0, thư mục .lake/packages, danh sách packages rỗng và tên gói «neuralese-lean-quantum_fisher_neuralese», xác nhận dự án Lean không phụ thuộc gói ngoài.",
+      "tags": [
+        "configuration",
+        "lean",
+        "lake",
+        "manifest"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tên gói dùng ký tự guillemet «» của Lean do tên chứa dấu gạch dưới."
+    },
+    {
+      "id": "config:lean/lakefile.toml",
+      "type": "config",
+      "name": "lakefile.toml",
+      "filePath": "lean/lakefile.toml",
+      "summary": "Cấu hình Lake khai báo gói neuralese-lean-quantum_fisher_neuralese phiên bản 1.0.0, target mặc định NeuraleseVerify và thư viện lean_lib NeuraleseVerify dùng để build toàn bộ chứng minh.",
+      "tags": [
+        "configuration",
+        "lean",
+        "lake",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:CITATION.cff",
+      "type": "file",
+      "name": "CITATION.cff",
+      "filePath": "CITATION.cff",
+      "summary": "Tệp metadata trích dẫn theo chuẩn Citation File Format (CFF 1.2.0) cho dự án Quantum-Fisher-Neuralese v1.0.0, ghi tác giả, giấy phép MIT, DOI Zenodo và từ khóa nghiên cứu.",
+      "tags": [
+        "trích-dẫn",
+        "cff",
+        "metadata",
+        "nghiên-cứu"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:artifacts/qfisher_telemetry.json",
+      "type": "config",
+      "name": "qfisher_telemetry.json",
+      "filePath": "artifacts/qfisher_telemetry.json",
+      "summary": "Bản ghi telemetry JSON do CLI sinh ra, chứa kết quả kiểm chứng của tường lửa Lindblad GKSL (CHSH giảm từ 2.828427 xuống 1.414214, độ trung thành tương quan ZZ đạt 100%) và benchmark Fisher–Rao/QCRB của Amari trên simplex 8 chiều.",
+      "tags": [
+        "telemetry",
+        "dữ-liệu-kiểm-chứng",
+        "json",
+        "đầu-ra"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:crates/qfisher-cli/Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "crates/qfisher-cli/Cargo.toml",
+      "summary": "Khai báo gói Cargo cho crate qfisher-cli (phiên bản 1.0.0, Rust edition 2021, giấy phép MIT) với phụ thuộc duy nhất là crate nội bộ qfisher-core qua đường dẫn cục bộ.",
+      "tags": [
+        "configuration",
+        "cargo",
+        "cli",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:crates/qfisher-cli/src/main.rs",
+      "type": "file",
+      "name": "main.rs",
+      "filePath": "crates/qfisher-cli/src/main.rs",
+      "summary": "Điểm vào của crate CLI: chạy tường lửa rối lượng tử Lindblad và benchmark hình học Fisher–Rao, định dạng báo cáo telemetry JSON rồi ghi ra thư mục đầu ra và in ra stdout.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "rust",
+        "telemetry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/qfisher-cli/src/main.rs:run_verification",
+      "type": "function",
+      "name": "run_verification",
+      "filePath": "crates/qfisher-cli/src/main.rs",
+      "lineRange": [
+        9,
+        47
+      ],
+      "summary": "Thực thi hai bài kiểm chứng của qfisher-core (tường lửa rối Lindblad với 180 bước RK4 và benchmark Fisher–Rao/QCRB), đo thời gian chạy, dựng chuỗi JSON báo cáo và ghi tệp qfisher_telemetry.json vào thư mục đầu ra.",
+      "tags": [
+        "orchestration",
+        "telemetry",
+        "kiểm-chứng",
+        "rust"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/qfisher-cli/src/main.rs:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "crates/qfisher-cli/src/main.rs",
+      "lineRange": [
+        49,
+        59
+      ],
+      "summary": "Đọc tham số dòng lệnh (mặc định thư mục \"artifacts\"), gọi run_verification và thoát với mã lỗi 1 kèm thông báo ra stderr nếu kiểm chứng thất bại.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "xử-lý-lỗi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:crates/qfisher-core/Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "crates/qfisher-core/Cargo.toml",
+      "summary": "Khai báo gói Cargo cho crate lõi qfisher-core (phiên bản 1.0.0, Rust edition 2021, giấy phép MIT) với phần phụ thuộc rỗng, xác nhận thiết kế không dùng crate ngoài.",
+      "tags": [
+        "configuration",
+        "cargo",
+        "zero-dependency",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/render_qfisher_telemetry.py",
+      "type": "file",
+      "name": "render_qfisher_telemetry.py",
+      "filePath": "scripts/render_qfisher_telemetry.py",
+      "summary": "Script Python dùng Pillow đọc tệp telemetry JSON, vẽ banner trực quan hóa hai bảng (sụp đổ CHSH dưới khử kết hợp GKSL và so sánh gradient tự nhiên Amari với QCRB) rồi lưu ảnh PNG vào assets/qfisher_telemetry.png.",
+      "tags": [
+        "script",
+        "trực-quan-hóa",
+        "telemetry",
+        "pillow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:wasm/qfisher_kernels.c",
+      "type": "file",
+      "name": "qfisher_kernels.c",
+      "filePath": "wasm/qfisher_kernels.c",
+      "summary": "Mã nguồn C độc lập cho wasm32 SIMD128 cung cấp hai kernel xuất khẩu: một bước khử kết hợp Lindblad của ma trận mật độ Bell và phép tính độ tương đồng Bhattacharyya bằng làn f64x2.",
+      "tags": [
+        "c",
+        "wasm",
+        "simd128",
+        "kernel"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:wasm/qfisher_kernels.c:wasm_lindblad_dephase_step",
+      "type": "function",
+      "name": "wasm_lindblad_dephase_step",
+      "filePath": "wasm/qfisher_kernels.c",
+      "lineRange": [
+        13,
+        23
+      ],
+      "summary": "Kernel xuất khẩu mô phỏng một bước tiến hóa dephasing GKSL cho trạng thái Bell (giảm dần phần coherence theo hệ số xấp xỉ Taylor) và trả về giá trị kỳ vọng CHSH theo công thức Tsirelson.",
+      "tags": [
+        "wasm-export",
+        "lindblad",
+        "mô-phỏng",
+        "c"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:wasm/qfisher_kernels.c:wasm_bhattacharyya_simd",
+      "type": "function",
+      "name": "wasm_bhattacharyya_simd",
+      "filePath": "wasm/qfisher_kernels.c",
+      "lineRange": [
+        26,
+        41
+      ],
+      "summary": "Kernel xuất khẩu tính tổng căn bậc hai của p_i·q_i (hệ số Bhattacharyya) bằng vòng lặp SIMD128 f64x2 cho các cặp phần tử và vòng lặp vô hướng dự phòng cho phần còn lại.",
+      "tags": [
+        "wasm-export",
+        "simd128",
+        "bhattacharyya",
+        "c"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:docs/explained.html",
+      "type": "file",
+      "name": "explained.html",
+      "filePath": "docs/explained.html",
+      "summary": "Trang giải thích khoa học song ngữ Anh–Việt gồm 11 mục về chứng nhân Bell–CHSH, tường lửa Lindblad GKSL, geodesic Hellinger Fisher–Rao, gradient tự nhiên Amari, QCRB Helstrom–Holevo cùng các điểm yếu được thừa nhận và số liệu đo lại độc lập.",
+      "tags": [
+        "markup",
+        "tài-liệu",
+        "giải-thích",
+        "song-ngữ"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:docs/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "docs/index.html",
+      "summary": "Trang studio tương tác tải và khởi tạo qfisher_kernels.wasm, cho phép bật/tắt tường lửa GKSL và vẽ đồ thị CHSH trên canvas bằng mô hình JavaScript kèm khung log kết quả.",
+      "tags": [
+        "markup",
+        "demo",
+        "wasm",
+        "trực-quan-hóa"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:docs/qfisher_kernels.wasm",
+      "type": "file",
+      "name": "qfisher_kernels.wasm",
+      "filePath": "docs/qfisher_kernels.wasm",
+      "summary": "Tệp nhị phân WebAssembly 1.0 (1.587 byte) được biên dịch từ wasm/qfisher_kernels.c, chứa các kernel SIMD128 cho dephasing Lindblad và hệ số Bhattacharyya mà trang docs/index.html tải về.",
+      "tags": [
+        "wasm",
+        "binary",
+        "simd128",
+        "kernel"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lean/NeuraleseVerify.lean",
+      "type": "file",
+      "name": "NeuraleseVerify.lean",
+      "filePath": "lean/NeuraleseVerify.lean",
+      "summary": "Tệp gốc của thư viện Lean nhập hai module con NeuraleseVerify.Basic và NeuraleseVerify.QuantumFisher để gom toàn bộ chứng minh hình thức của dự án.",
+      "tags": [
+        "lean",
+        "entry-point",
+        "hình-thức-hóa",
+        "module-gốc"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "file",
+      "name": "Basic.lean",
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "summary": "Module Lean cung cấp bộ bổ đề đại số hữu tỷ dùng chung (tính dương của bình phương, phép chia, phép cộng, hiệu) được chứng minh chính xác trên Rat không cần Mathlib.",
+      "tags": [
+        "lean",
+        "đại-số-hữu-tỷ",
+        "bổ-trợ",
+        "chứng-minh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lean/NeuraleseVerify/QuantumFisher.lean",
+      "type": "file",
+      "name": "QuantumFisher.lean",
+      "filePath": "lean/NeuraleseVerify/QuantumFisher.lean",
+      "summary": "Module Lean hình thức hóa số đại số a + b√2 trên Rat để chứng minh chính xác bằng kernel các hằng đẳng thức của trạng thái Bell, kênh dephasing cục bộ Z, giá trị CHSH 2√2 và √2, cùng chứng nhân cầu Hellinger/Fisher–Rao hữu tỷ.",
+      "tags": [
+        "lean",
+        "chứng-minh",
+        "bell-chsh",
+        "fisher-rao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:paper/main_quantum_fisher_neuralese.tex",
+      "type": "file",
+      "name": "main_quantum_fisher_neuralese.tex",
+      "filePath": "paper/main_quantum_fisher_neuralese.tex",
+      "summary": "Bài báo LaTeX của dự án mô tả mô phỏng ma trận mật độ Bell 4×4 dưới dephasing GKSL, định lý về tương quan nhiệm vụ và CHSH được chọn, hình học Fisher–Rao Amari–Čencov, QCRB và bảng telemetry kiểm chứng.",
+      "tags": [
+        "latex",
+        "paper",
+        "nghiên-cứu",
+        "bell-chsh"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "target": "class:crates/qfisher-core/src/fisher_rao.rs:FisherRaoReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:fisher_rao_distance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:fisher_rao_geodesic",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:run_fisher_rao_and_qcrb_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:test_fisher_rao_geodesic_natural_gradient_and_qcrb",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "target": "class:crates/qfisher-core/src/fisher_rao.rs:FisherRaoReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:fisher_rao_distance",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:fisher_rao_geodesic",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:run_fisher_rao_and_qcrb_benchmark",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/fisher_rao.rs:run_fisher_rao_and_qcrb_benchmark",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:fisher_rao_distance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/fisher_rao.rs:run_fisher_rao_and_qcrb_benchmark",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:fisher_rao_geodesic",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/fisher_rao.rs:test_fisher_rao_geodesic_natural_gradient_and_qcrb",
+      "target": "function:crates/qfisher-core/src/fisher_rao.rs:run_fisher_rao_and_qcrb_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "class:crates/qfisher-core/src/lindblad_quantum.rs:C64",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "class:crates/qfisher-core/src/lindblad_quantum.rs:LindbladFirewallReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:new",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:conj",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:norm_sq",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:abs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:scale",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:add",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:sub",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mul",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_add",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_sub",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_scale",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_dag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_mul",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_trace_re",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:expect_hermitian",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:kron2",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:marginal_a_bloch_norm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:build_chsh_bell_operator",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:test_lindblad_decoherence_firewall_eliminates_chsh_nonlocality_preserving_task",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "class:crates/qfisher-core/src/lindblad_quantum.rs:C64",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:new",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:conj",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:norm_sq",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:abs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:scale",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_add",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_sub",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_scale",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_dag",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_mul",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_trace_re",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:expect_hermitian",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:kron2",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:marginal_a_bloch_norm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:build_chsh_bell_operator",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "class:crates/qfisher-core/src/lindblad_quantum.rs:LindbladFirewallReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:abs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:norm_sq",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_add",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_sub",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_scale",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_dag",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_dag",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:conj",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_mul",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:expect_hermitian",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_mul",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:expect_hermitian",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_trace_re",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:kron2",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:build_chsh_bell_operator",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:build_chsh_bell_operator",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:kron2",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:build_chsh_bell_operator",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_add",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_mul",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_sub",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_scale",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_dag",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_add",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_zero",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:kron2",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_scale",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:build_chsh_bell_operator",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:marginal_a_bloch_norm",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:expect_hermitian",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:abs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_trace_re",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:lindblad_rhs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_add",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:mat4_dag",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/qfisher-core/src/lindblad_quantum.rs:test_lindblad_decoherence_firewall_eliminates_chsh_nonlocality_preserving_task",
+      "target": "function:crates/qfisher-core/src/lindblad_quantum.rs:run_lindblad_entanglement_firewall",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:crates/qfisher-cli/src/main.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:crates/qfisher-core/src/lib.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "config:artifacts/qfisher_telemetry.json",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "config:Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "config:crates/qfisher-cli/Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/render_qfisher_telemetry.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:paper/main_quantum_fisher_neuralese.tex",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:docs/qfisher_kernels.wasm",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:crates/qfisher-cli/src/main.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "config:Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "config:crates/qfisher-cli/Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:wasm/qfisher_kernels.c",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "config:crates/qfisher-core/Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "config:crates/qfisher-cli/Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:docs/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:docs/explained.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:paper/main_quantum_fisher_neuralese.tex",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.zenodo.json",
+      "target": "file:CITATION.cff",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.zenodo.json",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:codemeta.json",
+      "target": "file:CITATION.cff",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:codemeta.json",
+      "target": "config:.zenodo.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/QuantumFisher.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/QuantumFisher.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lake-manifest.json",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lake-manifest.json",
+      "target": "config:lean/lakefile.toml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:crates/qfisher-cli/Cargo.toml",
+      "target": "file:crates/qfisher-cli/src/main.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/qfisher-cli/Cargo.toml",
+      "target": "config:crates/qfisher-core/Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/qfisher-core/Cargo.toml",
+      "target": "file:crates/qfisher-core/src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/qfisher-core/Cargo.toml",
+      "target": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/qfisher-core/Cargo.toml",
+      "target": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/qfisher-cli/src/main.rs",
+      "target": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/qfisher-cli/src/main.rs",
+      "target": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:crates/qfisher-cli/src/main.rs:main",
+      "target": "function:crates/qfisher-cli/src/main.rs:run_verification",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/qfisher-cli/src/main.rs",
+      "target": "config:artifacts/qfisher_telemetry.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/render_qfisher_telemetry.py",
+      "target": "config:artifacts/qfisher_telemetry.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:wasm/qfisher_kernels.c",
+      "target": "function:wasm/qfisher_kernels.c:wasm_lindblad_dephase_step",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:wasm/qfisher_kernels.c",
+      "target": "function:wasm/qfisher_kernels.c:wasm_bhattacharyya_simd",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:wasm/qfisher_kernels.c",
+      "target": "file:docs/qfisher_kernels.wasm",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:docs/qfisher_kernels.wasm",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:docs/explained.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:docs/qfisher_kernels.wasm",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "config:artifacts/qfisher_telemetry.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "file:paper/main_quantum_fisher_neuralese.tex",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_quantum_fisher_neuralese.tex",
+      "target": "config:artifacts/qfisher_telemetry.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_quantum_fisher_neuralese.tex",
+      "target": "file:scripts/render_qfisher_telemetry.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_quantum_fisher_neuralese.tex",
+      "target": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify.lean",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify.lean",
+      "target": "file:lean/NeuraleseVerify/QuantumFisher.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/QuantumFisher.lean",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/QuantumFisher.lean",
+      "target": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/QuantumFisher.lean",
+      "target": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/qfisher-cli/src/main.rs",
+      "target": "function:crates/qfisher-cli/src/main.rs:run_verification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-cli/src/main.rs",
+      "target": "function:crates/qfisher-cli/src/main.rs:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:wasm/qfisher_kernels.c",
+      "target": "function:wasm/qfisher_kernels.c:wasm_lindblad_dephase_step",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:wasm/qfisher_kernels.c",
+      "target": "function:wasm/qfisher_kernels.c:wasm_bhattacharyya_simd",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lib.rs",
+      "target": "file:crates/qfisher-core/src/fisher_rao.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:crates/qfisher-core/src/lib.rs",
+      "target": "file:crates/qfisher-core/src/lindblad_quantum.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:quantum-core",
+      "name": "Lõi lượng tử & hình học Fisher–Rao",
+      "description": "Thư viện Rust qfisher-core không phụ thuộc crate ngoài, cài đặt động lực Lindblad GKSL cho trạng thái Bell, nhân chứng rối CHSH và hình học thông tin Fisher–Rao cùng biên Helstrom–Holevo.",
+      "nodeIds": [
+        "file:crates/qfisher-core/src/lib.rs",
+        "file:crates/qfisher-core/src/fisher_rao.rs",
+        "file:crates/qfisher-core/src/lindblad_quantum.rs",
+        "config:crates/qfisher-core/Cargo.toml"
+      ]
+    },
+    {
+      "id": "layer:cli-telemetry",
+      "name": "CLI & quy trình telemetry",
+      "description": "Crate qfisher-cli chạy kiểm chứng và xuất báo cáo JSON, cùng script Python dựng biểu đồ từ bản ghi telemetry đã sinh trong artifacts.",
+      "nodeIds": [
+        "file:crates/qfisher-cli/src/main.rs",
+        "config:crates/qfisher-cli/Cargo.toml",
+        "config:artifacts/qfisher_telemetry.json",
+        "file:scripts/render_qfisher_telemetry.py"
+      ]
+    },
+    {
+      "id": "layer:wasm-web",
+      "name": "WASM SIMD & trang web tương tác",
+      "description": "Kernel C biên dịch sang WebAssembly SIMD128 cho dephasing Lindblad và hệ số Bhattacharyya, đi kèm trang studio tương tác và bài giải thích song ngữ Anh–Việt.",
+      "nodeIds": [
+        "file:wasm/qfisher_kernels.c",
+        "file:docs/qfisher_kernels.wasm",
+        "file:docs/index.html",
+        "file:docs/explained.html"
+      ]
+    },
+    {
+      "id": "layer:formal-verification",
+      "name": "Chứng minh hình thức Lean 4",
+      "description": "Gói Lean NeuraleseVerify với các định lý máy kiểm chứng về trạng thái Bell, kênh dephasing Z, CHSH 2√2 và chứng nhân cầu Hellinger/Fisher–Rao hữu tỷ, kèm cấu hình Lake và tài liệu hướng dẫn.",
+      "nodeIds": [
+        "file:lean/NeuraleseVerify.lean",
+        "file:lean/NeuraleseVerify/Basic.lean",
+        "file:lean/NeuraleseVerify/QuantumFisher.lean",
+        "config:lean/lakefile.toml",
+        "config:lean/lake-manifest.json",
+        "document:lean/README.md"
+      ]
+    },
+    {
+      "id": "layer:publication-metadata",
+      "name": "Công bố khoa học & siêu dữ liệu",
+      "description": "Bài báo LaTeX mô tả mô hình và bảng telemetry, cùng README tổng quan và các tệp siêu dữ liệu trích dẫn/lưu trữ Zenodo–CodeMeta–CFF.",
+      "nodeIds": [
+        "file:paper/main_quantum_fisher_neuralese.tex",
+        "document:README.md",
+        "file:CITATION.cff",
+        "config:codemeta.json",
+        "config:.zenodo.json"
+      ]
+    },
+    {
+      "id": "layer:ci-cd",
+      "name": "CI/CD & cấu hình workspace",
+      "description": "Manifest workspace Cargo và hai workflow GitHub Actions chịu trách nhiệm kiểm thử, cổng chống lệch telemetry, biên dịch paper LaTeX và phát hành đa nền tảng.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/release_matrix_and_pdf.yml"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Tổng quan dự án",
+      "description": "Bắt đầu từ README.md để nắm mục tiêu của QUANTUM-FISHER-NEURALESE: mô phỏng khử kết hợp trạng thái Bell bằng phương trình chủ Lindblad GKSL, dựng nhân chứng rối CHSH và nghiên cứu hình học thông tin Fisher–Rao của Amari trong Rust không phụ thuộc crate ngoài. Tài liệu cũng nêu rõ hai cơ chế toán học cốt lõi, liên kết tới bản WASM SIMD128 và PDF, đồng thời thừa nhận đây là studio mô hình hình thức trên hệ tổng hợp chứ không phải bằng chứng vật lý thực nghiệm. Hãy ghi nhớ ranh giới bằng chứng này vì nó định hướng cách đọc mọi thành phần phía sau.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Kiến trúc workspace Cargo",
+      "description": "Ba tệp Cargo.toml định nghĩa cách dự án tổ chức thành hai crate: workspace gốc khai báo thành viên qfisher-core và qfisher-cli cùng cấu hình tối ưu bản phát hành (opt-level 3, LTO, codegen-units 1), còn hai manifest con xác nhận qfisher-core có danh sách phụ thuộc rỗng và qfisher-cli chỉ phụ thuộc crate nội bộ qua đường dẫn cục bộ. Đây là nền tảng của cam kết không dùng crate ngoài và giải thích vì sao mã nguồn có thể được kiểm toán trọn vẹn.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "config:crates/qfisher-core/Cargo.toml",
+        "config:crates/qfisher-cli/Cargo.toml"
+      ],
+      "languageLesson": "Cargo workspace gom nhiều crate trong một cây mã nguồn chung: thành viên được khai báo trong mục [workspace]. Thiết lập LTO và codegen-units = 1 ở profile release đánh đổi thời gian biên dịch để lấy hiệu năng chạy tốt hơn, còn phần [dependencies] để trống chính là cách một crate Rust chứng minh mình không kéo theo thư viện bên ngoài."
+    },
+    {
+      "order": 3,
+      "title": "Cổng vào thư viện lõi",
+      "description": "Sau khi hiểu workspace, hãy xem lib.rs — crate root của qfisher-core. Tệp ngắn gọn này khai báo hai module công khai fisher_rao và lindblad_quantum, qua đó vạch ra hai trụ cột tính toán của toàn bộ dự án và là giao diện mà CLI cũng như các thành phần khác gọi tới.",
+      "nodeIds": [
+        "file:crates/qfisher-core/src/lib.rs"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Động lực Lindblad GKSL trạng thái Bell",
+      "description": "Module được khai báo ở bước trước, lindblad_quantum.rs, hiện thực mô phỏng ma trận mật độ 4×4 của trạng thái Bell hai agent dưới kênh khử kết hợp GKSL Lindblad bằng 180 bước tích phân RK4. Nó xây toán tử CHSH, tính kỳ vọng rối và cho thấy giá trị CHSH giảm từ 2.828427 xuống 1.414214 trong khi tương quan Z⊗Z vẫn giữ 1.0, minh họa tường lửa decoherence bảo toàn tác vụ cổ điển. Hãy lưu ý rằng kết quả này chỉ đúng cho phép đo và nhân chứng đã chọn, không phải chứng nhận an ninh hay tính địa phương của hệ.",
+      "nodeIds": [
+        "file:crates/qfisher-core/src/lindblad_quantum.rs"
+      ],
+      "languageLesson": "Mã Rust không phụ thuộc crate ngoài tự định nghĩa kiểu số phức C64 và các phép toán ma trận 4×4 bằng mảng cố định, tránh cấp phát động trên heap. Cách này giúp vòng lặp RK4 có chi phí dự đoán được và dễ chuyển đổi sang mục tiêu wasm32."
+    },
+    {
+      "order": 5,
+      "title": "Hình học thông tin Fisher–Rao & QCRB",
+      "description": "Đối trọng toán học của module Lindblad là fisher_rao.rs, nơi cài đặt hình học Fisher–Rao Amari–Čencov, trắc địa cầu Hellinger, gradient tự nhiên và biên chặn lượng tử Helstrom–Holevo (QCRB). Trên benchmark tám chiều cấu hình sẵn, KL của gradient tự nhiên chạm ngưỡng báo cáo 1e-16 sau 85 bước, và tài liệu dự án nhấn mạnh rằng tỷ số KL dùng ngưỡng này chứ không phải tuyên bố tăng tốc. Các giá trị QFI và Fisher cổ điển được tính từ công thức đóng của qubit xích đạo thay vì giải hệ SLD tổng quát.",
+      "nodeIds": [
+        "file:crates/qfisher-core/src/fisher_rao.rs"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "CLI kiểm chứng và xuất telemetry",
+      "description": "Tệp main.rs là điểm vào của crate qfisher-cli: nó gọi cả tường lửa rối lượng tử Lindblad lẫn benchmark hình học Fisher–Rao vừa tìm hiểu, định dạng báo cáo telemetry JSON rồi ghi ra thư mục đầu ra đồng thời in ra stdout. Nhờ đó mọi kết quả khoa học của thư viện lõi có thể tái tạo chỉ bằng một lệnh xác minh tất định.",
+      "nodeIds": [
+        "file:crates/qfisher-cli/src/main.rs"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Bản ghi telemetry và biểu đồ",
+      "description": "Đầu ra của CLI là artifacts/qfisher_telemetry.json, bản ghi JSON chứa kết quả tường lửa GKSL (CHSH từ 2.828427 xuống 1.414214, độ trung thành tương quan ZZ 100%) và benchmark Fisher–Rao/QCRB trên simplex tám chiều. Script render_qfisher_telemetry.py dùng Pillow đọc chính tệp này để vẽ banner hai bảng và lưu ảnh PNG vào assets, biến số liệu khô thành hình ảnh kiểm chứng được nhúng trong README.",
+      "nodeIds": [
+        "config:artifacts/qfisher_telemetry.json",
+        "file:scripts/render_qfisher_telemetry.py"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Kernel WASM SIMD128",
+      "description": "Song song với đường Rust, wasm/qfisher_kernels.c viết hai kernel C xuất khẩu cho wasm32 SIMD128: một bước khử kết hợp Lindblad của ma trận mật độ Bell và phép tính độ tương đồng Bhattacharyya bằng làn f64x2. Tệp docs/qfisher_kernels.wasm là bản nhị phân WebAssembly 1.0 (1.587 byte) biên dịch từ mã nguồn này, mang cùng ý tưởng vật lý tới trình duyệt.",
+      "nodeIds": [
+        "file:wasm/qfisher_kernels.c",
+        "file:docs/qfisher_kernels.wasm"
+      ],
+      "languageLesson": "SIMD128 của WebAssembly thao tác trên thanh ghi 128 bit, ví dụ làn f64x2 xử lý hai số thực cùng lúc; kernel C dùng intrinsic hoặc kiểu vector để trình biên dịch wasm32 phát sinh lệnh SIMD thay vì vòng lặp vô hướng. Tệp .wasm là mã byte nhị phân chứ không phải văn bản, nên trang web phải tải và khởi tạo nó trước khi gọi hàm xuất khẩu."
+    },
+    {
+      "order": 9,
+      "title": "Studio web tương tác và bài giải thích",
+      "description": "docs/index.html là trang studio tương tác tải qfisher_kernels.wasm ở bước trên, cho phép bật/tắt tường lửa GKSL và vẽ đồ thị CHSH trên canvas kèm khung log kết quả. Còn docs/explained.html là bản giải thích khoa học song ngữ Anh–Việt gồm 11 mục về nhân chứng Bell–CHSH, tường lửa Lindblad, trắc địa Hellinger Fisher–Rao, gradient tự nhiên Amari và QCRB, có cả các điểm yếu được thừa nhận cùng số liệu đo lại độc lập.",
+      "nodeIds": [
+        "file:docs/index.html",
+        "file:docs/explained.html"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Nền tảng chứng minh Lean 4",
+      "description": "Chuyển sang lớp hình thức hóa, lean/README.md liệt kê các module Lean, cách chạy lake build với toolchain 4.39+ và giới hạn phạm vi của mô hình đại số rút gọn. lakefile.toml cấu hình gói neuralese-lean-quantum_fisher_neuralese cùng target NeuraleseVerify, NeuraleseVerify.lean nhập hai module con, còn Basic.lean cung cấp bộ bổ đề đại số hữu tỷ dùng chung được chứng minh trên Rat không cần Mathlib.",
+      "nodeIds": [
+        "document:lean/README.md",
+        "config:lean/lakefile.toml",
+        "file:lean/NeuraleseVerify.lean",
+        "file:lean/NeuraleseVerify/Basic.lean"
+      ],
+      "languageLesson": "Lean 4 kiểm chứng định lý bằng kernel của nó: mỗi chứng minh là một thuật ngữ có kiểu, và nếu kernel chấp nhận thì kết luận đúng theo máy. Dự án tránh Mathlib bằng cách tự xây số đại số dạng a + b√2 trên kiểu Rat có sẵn, nhờ vậy gói Lean không cần phụ thuộc ngoài."
+    },
+    {
+      "order": 11,
+      "title": "Hình thức hóa Bell, CHSH và Fisher–Rao",
+      "description": "Trên nền các bổ đề ở Basic.lean, QuantumFisher.lean định nghĩa số đại số a + b√2 trên Rat và dùng kernel Lean chứng minh chính xác các hằng đẳng thức của trạng thái Bell, kênh dephasing cục bộ Z, giá trị CHSH 2√2 và √2, cùng chứng nhân cầu Hellinger/Fisher–Rao hữu tỷ. lake-manifest.json xác nhận gói Lean có danh sách package rỗng, khép kín cam kết không phụ thuộc bên ngoài.",
+      "nodeIds": [
+        "file:lean/NeuraleseVerify/QuantumFisher.lean",
+        "config:lean/lake-manifest.json"
+      ]
+    },
+    {
+      "order": 12,
+      "title": "CI/CD và phát hành đa nền tảng",
+      "description": "Hai workflow GitHub Actions biến các cam kết kỹ thuật thành cổng kiểm soát tự động: ci.yml chạy cargo test --release không phụ thuộc crate ngoài, xác minh CLI tất định qfisher-cli verify-all trên ./artifacts và dùng Python so sánh telemetry hiện tại với HEAD (bỏ qua trường thời gian, rel_tol 1e-4, abs_tol 1e-6) để chống lệch số liệu. Workflow còn lại biên dịch paper LaTeX bằng Tectonic, upload PDF cùng kernel WASM SIMD và build binary qfisher-cli theo ma trận Linux x86_64, macOS arm64, Windows x86_64 để đính vào GitHub Release.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/release_matrix_and_pdf.yml"
+      ],
+      "languageLesson": "Trong GitHub Actions, mục on quyết định when workflow chạy, jobs tách các tác vụ chạy song song hoặc phụ thuộc nhau, còn steps là chuỗi lệnh tuần tự trong một job. Ma trận (matrix) nhân bản một job cho nhiều hệ điều hành và kiến trúc, còn ngưỡng dung sai số thực giúp so sánh JSON tất định giữa các lần chạy."
+    },
+    {
+      "order": 13,
+      "title": "Bài báo khoa học và siêu dữ liệu công bố",
+      "description": "Bài báo paper/main_quantum_fisher_neuralese.tex trình bày mô phỏng ma trận mật độ Bell 4×4 dưới dephasing GKSL, định lý về tương quan nhiệm vụ và CHSH được chọn, hình học Fisher–Rao Amari–Čencov, QCRB cùng bảng telemetry kiểm chứng. Bộ ba CITATION.cff, .zenodo.json và codemeta.json hoàn thiện hồ sơ công bố: định dạng trích dẫn CFF 1.2.0, siêu dữ liệu lưu trữ Zenodo cho phiên bản 1.0.0 và mô tả CodeMeta 2.0 liên kết tới CLAIMS.md/REPRO.md, tất cả đều ghi giấy phép MIT và tư cách formal-model studio.",
+      "nodeIds": [
+        "file:paper/main_quantum_fisher_neuralese.tex",
+        "file:CITATION.cff",
+        "config:.zenodo.json",
+        "config:codemeta.json"
+      ]
+    }
+  ]
+}
