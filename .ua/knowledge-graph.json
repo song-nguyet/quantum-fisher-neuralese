@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "analysis": {
     "version": 1,
-    "runId": "3e065f6a-3515-4288-bf70-5219153ff276",
+    "runId": "a77f1587-7c76-41e0-b22c-b32c2859cf70",
     "status": "complete",
     "expectedFiles": [
       ".github/workflows/ci.yml",
@@ -26,7 +26,6 @@
       "lean/NeuraleseVerify/Basic.lean",
       "lean/NeuraleseVerify/QuantumFisher.lean",
       "lean/README.md",
-      "lean/lake-manifest.json",
       "lean/lakefile.toml",
       "paper/main_quantum_fisher_neuralese.tex",
       "scripts/render_qfisher_telemetry.py",
@@ -54,7 +53,6 @@
       "lean/NeuraleseVerify/Basic.lean",
       "lean/NeuraleseVerify/QuantumFisher.lean",
       "lean/README.md",
-      "lean/lake-manifest.json",
       "lean/lakefile.toml",
       "paper/main_quantum_fisher_neuralese.tex",
       "scripts/render_qfisher_telemetry.py",
@@ -82,8 +80,8 @@
       "GitHub Actions"
     ],
     "description": "Dự án nghiên cứu mô phỏng động lực Lindblad GKSL cho trạng thái Bell, nhân chứng rối lượng tử CHSH và hình học thông tin Fisher–Rao của Amari trong Rust không phụ thuộc crate ngoài, kèm bản WASM SIMD128 và chứng minh Lean. Kho lưu trữ còn chứa paper LaTeX, tài liệu giảng giải và script tạo telemetry cho các benchmark tổng hợp.",
-    "analyzedAt": "2027-01-01T05:18:41.616Z",
-    "gitCommitHash": "40109886148ef7d418823ce42951aba9d0fcbf2d"
+    "analyzedAt": "2027-01-01T05:28:51.118Z",
+    "gitCommitHash": "a0a6daef13c6cf1b3b20f7a7a92f3c02c71a2e70"
   },
   "nodes": [
     {
@@ -730,49 +728,6 @@
       "complexity": "simple"
     },
     {
-      "id": "document:lean/README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "lean/README.md",
-      "summary": "Tài liệu hướng dẫn thư mục chứng minh Lean 4: liệt kê các module QuantumFisher.lean và Basic.lean, cách chạy lake build bằng toolchain Lean 4.39+, các tên định lý chính và giới hạn phạm vi của mô hình đại số rút gọn.",
-      "tags": [
-        "documentation",
-        "lean",
-        "verification",
-        "entry-point"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "config:lean/lake-manifest.json",
-      "type": "config",
-      "name": "lake-manifest.json",
-      "filePath": "lean/lake-manifest.json",
-      "summary": "Manifest của Lake ghi phiên bản định dạng 1.3.0, thư mục .lake/packages, danh sách packages rỗng và tên gói «neuralese-lean-quantum_fisher_neuralese», xác nhận dự án Lean không phụ thuộc gói ngoài.",
-      "tags": [
-        "configuration",
-        "lean",
-        "lake",
-        "manifest"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Tên gói dùng ký tự guillemet «» của Lean do tên chứa dấu gạch dưới."
-    },
-    {
-      "id": "config:lean/lakefile.toml",
-      "type": "config",
-      "name": "lakefile.toml",
-      "filePath": "lean/lakefile.toml",
-      "summary": "Cấu hình Lake khai báo gói neuralese-lean-quantum_fisher_neuralese phiên bản 1.0.0, target mặc định NeuraleseVerify và thư viện lean_lib NeuraleseVerify dùng để build toàn bộ chứng minh.",
-      "tags": [
-        "configuration",
-        "lean",
-        "lake",
-        "build-system"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:CITATION.cff",
       "type": "file",
       "name": "CITATION.cff",
@@ -1038,6 +993,37 @@
         "bell-chsh"
       ],
       "complexity": "moderate"
+    },
+    {
+      "id": "document:lean/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "lean/README.md",
+      "summary": "Tài liệu hướng dẫn xác minh Lean 4 cho mô hình đại số lõi của dự án: cách chạy `lake build`, cam kết không dùng `sorry` hay tiên đề tùy chỉnh, danh sách 10 định lý chính về trạng thái Bell, bất đẳng thức CHSH và trạng thái khử kết hợp, cùng giới hạn phạm vi của mô hình rút gọn.",
+      "tags": [
+        "tài-liệu",
+        "lean-4",
+        "xác-minh-chính-thức",
+        "điểm-vào",
+        "bell-chsh"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tài liệu Markdown ngắn gọn gồm 4 mục, tham chiếu kho đối chiếu bên ngoài (neuralese-lean-verify/AUDIT.md); các tên định lý được liệt kê khớp với các `theorem` trong module QuantumFisher."
+    },
+    {
+      "id": "config:lean/lakefile.toml",
+      "type": "config",
+      "name": "lakefile.toml",
+      "filePath": "lean/lakefile.toml",
+      "summary": "Tệp cấu hình Lake cho dự án Lean 4: khai báo tên gói `neuralese-lean-quantum_fisher_neuralese`, phiên bản 1.1.0, đích mặc định `NeuraleseVerify` và thư viện Lean cùng tên.",
+      "tags": [
+        "cấu-hình",
+        "lean-4",
+        "lake",
+        "hệ-thống-build",
+        "thư-viện"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
@@ -1819,62 +1805,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify/QuantumFisher.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify/QuantumFisher.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lake-manifest.json",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lake-manifest.json",
-      "target": "config:lean/lakefile.toml",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "config:crates/qfisher-cli/Cargo.toml",
       "target": "file:crates/qfisher-cli/src/main.rs",
       "type": "configures",
@@ -2085,6 +2015,48 @@
       "weight": 1
     },
     {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/QuantumFisher.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/QuantumFisher.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
       "source": "file:crates/qfisher-core/src/lib.rs",
       "target": "file:crates/qfisher-core/src/fisher_rao.rs",
       "type": "imports",
@@ -2142,7 +2114,6 @@
         "file:lean/NeuraleseVerify/Basic.lean",
         "file:lean/NeuraleseVerify/QuantumFisher.lean",
         "config:lean/lakefile.toml",
-        "config:lean/lake-manifest.json",
         "document:lean/README.md"
       ]
     },
@@ -2267,8 +2238,7 @@
       "title": "Hình thức hóa Bell, CHSH và Fisher–Rao",
       "description": "Trên nền các bổ đề ở Basic.lean, QuantumFisher.lean định nghĩa số đại số a + b√2 trên Rat và dùng kernel Lean chứng minh chính xác các hằng đẳng thức của trạng thái Bell, kênh dephasing cục bộ Z, giá trị CHSH 2√2 và √2, cùng chứng nhân cầu Hellinger/Fisher–Rao hữu tỷ. lake-manifest.json xác nhận gói Lean có danh sách package rỗng, khép kín cam kết không phụ thuộc bên ngoài.",
       "nodeIds": [
-        "file:lean/NeuraleseVerify/QuantumFisher.lean",
-        "config:lean/lake-manifest.json"
+        "file:lean/NeuraleseVerify/QuantumFisher.lean"
       ]
     },
     {

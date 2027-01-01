@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "analysisPolicy": "raw-bytes-v3",
-  "gitCommitHash": "40109886148ef7d418823ce42951aba9d0fcbf2d",
-  "generatedAt": "2027-01-01T05:18:41.418Z",
+  "gitCommitHash": "a0a6daef13c6cf1b3b20f7a7a92f3c02c71a2e70",
+  "generatedAt": "2027-01-01T05:28:52.363Z",
   "files": {
     ".github/workflows/ci.yml": {
       "filePath": ".github/workflows/ci.yml",
@@ -652,27 +652,17 @@
     },
     "lean/README.md": {
       "filePath": "lean/README.md",
-      "contentHash": "dff25ed5700f5021278853cc79143851b1c4b23ce30687518b35288e955da98d",
+      "contentHash": "bbac6f2bec533de43b91758111398598f9c44c673ad4b11b196bc777d68cb591",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 30,
-      "hasStructuralAnalysis": false
-    },
-    "lean/lake-manifest.json": {
-      "filePath": "lean/lake-manifest.json",
-      "contentHash": "24b520464e0571c6ddc3219a6a4203aa09dd5158d1bc3caeddc1aa85bc00696a",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 7,
+      "totalLines": 19,
       "hasStructuralAnalysis": false
     },
     "lean/lakefile.toml": {
       "filePath": "lean/lakefile.toml",
-      "contentHash": "91c508abd1f0260af7b4f378118cfb534595d5babc65a9786dfd82907ad004fa",
+      "contentHash": "9388dc9880a7df4ab4edf071d39a9f98bd0fefce9437d7aa1d5e9542fae15dfb",
       "functions": [],
       "classes": [],
       "imports": [],

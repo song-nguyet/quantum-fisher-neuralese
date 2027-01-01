@@ -835,20 +835,6 @@
         }
       ]
     },
-    "lean/lake-manifest.json": {
-      "overview": "Manifest do Lake sinh cho gói Lean (bước tour 11): phiên bản định dạng 1.3.0, thư mục `.lake/packages`, và quan trọng nhất là `packages: []` khẳng định gói không kéo theo dependency ngoài nào. Tệp cũng ghi tên gói khớp với `lakefile.toml` và `fixedToolchain: false`, tức dự án không ghim cứng toolchain trong tệp này.",
-      "sections": [
-        {
-          "title": "Toàn bộ manifest Lake",
-          "lineRange": [
-            1,
-            6
-          ],
-          "explanation": "Đây là một đối tượng JSON phẳng gồm sáu trường: `version` của định dạng manifest, `packagesDir` trỏ tới `.lake/packages`, mảng `packages` rỗng, `name` trùng tên gói trong `lakefile.toml` (dùng guillemets do có ký tự đặc biệt), `lakeDir` và cờ `fixedToolchain`. Mảng `packages` rỗng chính là bằng chứng máy đọc được cho cam kết không phụ thuộc ngoài của phần Lean, song hành với danh sách crate rỗng của Rust. Vì không có package nào, việc build chỉ cần toolchain Lean và mã trong thư mục `lean/`.",
-          "tourOrder": 11
-        }
-      ]
-    },
     ".github/workflows/ci.yml": {
       "overview": "Workflow CI chính (bước tour 12) chạy khi push lên `main` hoặc có pull request: job `verify-rust-core` kiểm tra lõi Rust không phụ thuộc crate ngoài bằng `cargo test --release`, chạy CLI tất định `verify-all ./artifacts`, rồi dùng script Python so sánh telemetry vừa tạo với bản đã commit ở HEAD để chặn trôi số liệu. Cổng chống trôi bỏ qua các trường thời gian và dùng dung sai `rel_tol=1e-4`, `abs_tol=1e-6`. Đây là cơ chế biến các số liệu trong README và bài báo thành thứ được kiểm tự động thay vì chỉ là tuyên bố.",
       "sections": [
