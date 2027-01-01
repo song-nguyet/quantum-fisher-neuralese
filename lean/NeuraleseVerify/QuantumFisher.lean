@@ -158,4 +158,17 @@ theorem qmul_one (x : Q2) : qmul x qone = x := by
   cases x with
   | mk a b => simp [qmul, qone, q]; grind
 
+theorem qadd_zero (x : Q2) : qadd x qzero = x := by
+  cases x with | mk a b => simp [qadd, qzero, q]; grind
+
+theorem qadd_neg (x : Q2) : qadd x (qneg x) = qzero := by
+  cases x with | mk a b => simp [qadd, qneg, qzero, q]; grind
+
+theorem qmul_add_distrib (x y z : Q2) :
+    qmul x (qadd y z) = qadd (qmul x y) (qmul x z) := by
+  cases x <;> cases y <;> cases z <;> simp [qmul, qadd] <;> grind
+
+theorem qmul_zero (x : Q2) : qmul x qzero = qzero := by
+  cases x with | mk a b => simp [qmul, qzero, q]; grind
+
 end Neuralese.QuantumFisher
