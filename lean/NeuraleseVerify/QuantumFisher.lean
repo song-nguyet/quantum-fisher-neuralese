@@ -141,4 +141,21 @@ theorem hellinger_b_unit : normSqL hb = 1 := by decide +kernel
 theorem hellinger_affinity : dotL ha hb = 8/9 := by decide +kernel
 theorem hellinger_sq_distance : 2 - 2 * dotL ha hb = 2/9 := by decide +kernel
 
+/-- Ring laws for the exact quadratic-number algebra `ℚ[√2]`. -/
+theorem qadd_comm (x y : Q2) : qadd x y = qadd y x := by
+  simp [qadd]; grind
+
+theorem qadd_assoc (x y z : Q2) : qadd (qadd x y) z = qadd x (qadd y z) := by
+  simp [qadd]; grind
+
+theorem qmul_comm (x y : Q2) : qmul x y = qmul y x := by
+  simp [qmul]; grind
+
+theorem qmul_assoc (x y z : Q2) : qmul (qmul x y) z = qmul x (qmul y z) := by
+  simp [qmul]; grind
+
+theorem qmul_one (x : Q2) : qmul x qone = x := by
+  cases x with
+  | mk a b => simp [qmul, qone, q]; grind
+
 end Neuralese.QuantumFisher
